@@ -13,3 +13,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    # Los saltos mayores se hacen a mano y con build verificado:
+    # Next 16 + Tailwind 4 rompen este proyecto sin migración previa.
+    ignore:
+      - dependency-name: "next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
