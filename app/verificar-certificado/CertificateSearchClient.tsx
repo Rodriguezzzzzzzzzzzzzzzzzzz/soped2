@@ -62,7 +62,7 @@ export default function CertificateSearchClient() {
                   fontWeight: 500,
                   letterSpacing: '0.25em',
                   textTransform: 'uppercase',
-                  color: 'rgba(236,229,214,0.7)',
+                  color: '#A01028',
                 }}
               >
                 SoPeD — Certificados
@@ -74,7 +74,7 @@ export default function CertificateSearchClient() {
                 fontFamily: 'var(--font-cormorant)',
                 fontSize: 'clamp(2.2rem, 4vw, 3.5rem)',
                 fontWeight: 400,
-                color: '#fff',
+                color: '#27211D',
                 lineHeight: 1.1,
                 marginBottom: '0.75rem',
               }}
@@ -85,7 +85,7 @@ export default function CertificateSearchClient() {
               style={{
                 fontFamily: 'var(--font-outfit)',
                 fontSize: '0.92rem',
-                color: 'rgba(255,255,255,0.4)',
+                color: 'rgba(39,33,29,0.68)',
                 maxWidth: 480,
                 margin: '0 auto',
                 lineHeight: 1.7,

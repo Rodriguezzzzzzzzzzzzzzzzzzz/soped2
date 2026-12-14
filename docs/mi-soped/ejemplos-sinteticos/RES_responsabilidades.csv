@@ -1,0 +1,9 @@
+asignacion_id,persona_id,funcion,ambito_tipo,ambito_id,fecha_inicio,fecha_fin,estado,autorizado_por
+ASG-001,PER-001,administrador_accesos,institucion,SOPED,2027-01-05,,activa,PER-001
+ASG-002,PER-002,director_proyecto,proyecto,PRO-001,2027-01-05,,activa,PER-001
+ASG-003,PER-003,profesor,grupo,GRU-001,2027-01-10,,activa,PER-001
+ASG-004,PER-006,staff,proyecto,PRO-001,2027-01-06,,activa,PER-001
+ASG-005,PER-004,alumno,grupo,GRU-001,2027-01-15,2027-03-15,activa,PER-001
+ASG-006,PER-007,director_proyecto,proyecto,PRO-002,2027-01-06,,activa,PER-001
+ASG-007,PER-010,profesor,grupo,GRU-002,2027-01-10,2027-03-15,activa,PER-001
+ASG-008,PER-010,miembro,institucion,SOPED,2027-01-06,,activa,PER-001

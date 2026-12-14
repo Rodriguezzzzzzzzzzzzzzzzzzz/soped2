@@ -1494,7 +1494,7 @@ export default function InscripcionPage() {
                 <div className="form-card__footer">
                   <p className="form-card__footer-note">
                     By submitting this form you agree to SoPeD's{' '}
-                    <a href="#">terms of participation</a>. Your data will be
+                    <span>terms of participation</span>. Your data will be
                     processed solely for conference administration purposes.
                   </p>
                   <button

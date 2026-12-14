@@ -1,0 +1,4 @@
+solicitud_id,tipo,persona_objetivo_id,funcion_solicitada,ambito_tipo,ambito_id,motivo,estado,solicitada_por,fecha_solicitud,resuelta_por,fecha_resolucion
+SOL-001,incorporacion_proyecto,PER-005,staff,proyecto,PRO-001,Apoyo en logística del piloto,pendiente,PER-002,2027-01-12,,
+SOL-002,asignacion_responsabilidad,PER-003,profesor,grupo,GRU-001,Docente del grupo piloto,aprobada,PER-001,2027-01-08,PER-001,2027-01-10
+SOL-003,matricula,PER-005,alumno,grupo,GRU-001,Solicita incorporarse al grupo piloto,pendiente,PER-002,,,

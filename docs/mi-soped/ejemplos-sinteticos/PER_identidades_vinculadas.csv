@@ -1,0 +1,7 @@
+identidad_id,persona_id,tipo,identificador_externo,correo_vinculado,verificado,fecha_vinculacion,vinculado_por
+IDE-001,PER-001,google_workspace,admin.prueba@ejemplo.com,admin.prueba@ejemplo.com,si,2027-01-05,PER-001
+IDE-002,PER-002,google_workspace,directora.prueba@ejemplo.com,directora.prueba@ejemplo.com,si,2027-01-05,PER-001
+IDE-003,PER-003,google_workspace,docente.prueba@ejemplo.com,docente.prueba@ejemplo.com,si,2027-01-05,PER-001
+IDE-004,PER-004,google_workspace,alumna.prueba@ejemplo.com,alumna.prueba@ejemplo.com,si,2027-01-06,PER-001
+IDE-005,PER-006,google_workspace,staff.prueba@ejemplo.com,staff.prueba@ejemplo.com,si,2027-01-06,PER-001
+IDE-010,PER-010,google_workspace,multivinculo.prueba@ejemplo.com,multivinculo.prueba@ejemplo.com,si,2027-01-06,PER-001

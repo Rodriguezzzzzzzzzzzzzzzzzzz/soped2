@@ -1,7 +1,7 @@
 export default function CertificateNotFound() {
   return (
     <div
-      className="glass"
+      className="glass glass--light"
       style={{
         maxWidth: 560,
         margin: '0 auto',
@@ -15,7 +15,7 @@ export default function CertificateNotFound() {
           fontFamily: 'var(--font-cormorant)',
           fontSize: '5rem',
           fontWeight: 700,
-          color: 'rgba(160,16,40,0.15)',
+          color: 'rgba(160,16,40,0.45)',
           lineHeight: 1,
           marginBottom: '0.5rem',
           userSelect: 'none',
@@ -31,7 +31,7 @@ export default function CertificateNotFound() {
           fontWeight: 600,
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
-          color: 'rgba(236,229,214,0.6)',
+          color: 'rgba(39,33,29,0.7)',
           marginBottom: '0.75rem',
         }}
       >
@@ -42,7 +42,7 @@ export default function CertificateNotFound() {
         style={{
           fontFamily: 'var(--font-outfit)',
           fontSize: '0.88rem',
-          color: 'rgba(255,255,255,0.4)',
+          color: 'rgba(39,33,29,0.68)',
           lineHeight: 1.7,
           maxWidth: 380,
           margin: '0 auto 1.5rem',
@@ -56,7 +56,7 @@ export default function CertificateNotFound() {
         style={{
           width: 40,
           height: 1,
-          background: 'rgba(236,229,214,0.15)',
+          background: 'rgba(39,33,29,0.18)',
           margin: '0 auto',
         }}
       />

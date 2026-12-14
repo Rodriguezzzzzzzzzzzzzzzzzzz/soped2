@@ -21,14 +21,14 @@ export const pwStyles = `
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(236,229,214,0.55);
+    color: rgba(39,33,29,0.55);
     margin-bottom: 1rem;
   }
   .pw-eyebrow-line {
     display: block;
     width: 1.75rem;
     height: 1px;
-    background: rgba(236,229,214,0.35);
+    background: rgba(39,33,29,0.60);
     flex-shrink: 0;
   }
 
@@ -36,7 +36,7 @@ export const pwStyles = `
     font-family: var(--font-cormorant);
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 400;
-    color: var(--text-primary);
+    color: rgba(39,33,29,0.92);
     line-height: 1.1;
     letter-spacing: -0.02em;
     margin-bottom: 1.25rem;
@@ -44,13 +44,13 @@ export const pwStyles = `
   }
   .pw-h2 em {
     font-style: italic;
-    color: rgba(236,229,214,0.85);
+    color: rgba(39,33,29,0.85);
   }
 
   .pw-body {
     font-family: var(--font-outfit);
     font-size: 0.92rem;
-    color: rgba(255,255,255,0.45);
+    color: rgba(39,33,29,0.65);
     line-height: 1.85;
   }
 
@@ -86,10 +86,10 @@ export const pwStyles = `
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 700px 500px at 30% -100px, rgba(160,16,40,0.3) 0%, transparent 100%),
-      radial-gradient(ellipse 500px 600px at 100% 20%, rgba(160,16,40,0.15) 0%, transparent 100%),
-      radial-gradient(ellipse 800px 300px at 50% 100%, rgba(160,16,40,0.1) 0%, transparent 100%),
-      linear-gradient(180deg, #1A080A 0%, transparent 100%);
+      radial-gradient(ellipse 700px 500px at 30% -100px, rgba(160,16,40,0.08) 0%, transparent 100%),
+      radial-gradient(ellipse 500px 600px at 100% 20%, rgba(160,16,40,0.05) 0%, transparent 100%),
+      radial-gradient(ellipse 800px 300px at 50% 100%, rgba(160,16,40,0.04) 0%, transparent 100%),
+      linear-gradient(180deg, rgba(160,16,40,0.05) 0%, transparent 100%);
   }
   .pw-hero-inner {
     display: grid;
@@ -107,19 +107,19 @@ export const pwStyles = `
     font-family: var(--font-cormorant);
     font-size: clamp(2.8rem, 6vw, 5rem);
     font-weight: 400;
-    color: var(--text-primary);
+    color: rgba(39,33,29,0.92);
     line-height: 1.06;
     letter-spacing: -0.02em;
     margin-bottom: 1.25rem;
   }
   .pw-hero-title em {
     font-style: italic;
-    color: rgba(236,229,214,0.9);
+    color: rgba(39,33,29,0.9);
   }
   .pw-hero-sub {
     font-family: var(--font-outfit);
     font-size: 0.95rem;
-    color: rgba(255,255,255,0.4);
+    color: rgba(39,33,29,0.62);
     line-height: 1.8;
     max-width: 500px;
     margin-bottom: 2rem;
@@ -152,20 +152,20 @@ export const pwStyles = `
   .pw-badge-icon {
     width: 22px;
     height: 22px;
-    color: rgba(236,229,214,0.35);
+    color: rgba(39,33,29,0.60);
     margin-bottom: 0.25rem;
   }
   .pw-badge-n {
     font-family: var(--font-cormorant);
     font-size: 1.6rem;
     font-weight: 400;
-    color: var(--text-primary);
+    color: rgba(39,33,29,0.92);
     line-height: 1;
   }
   .pw-badge-l {
     font-family: var(--font-outfit);
     font-size: 0.65rem;
-    color: rgba(255,255,255,0.3);
+    color: rgba(39,33,29,0.58);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -198,9 +198,9 @@ export const pwStyles = `
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(236,229,214,0.1);
+    border: 1px solid rgba(39,33,29,0.1);
     border-radius: 4px;
-    color: rgba(236,229,214,0.5);
+    color: rgba(39,33,29,0.68);
     transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
   }
   .pw-skill-icon-wrap svg {
@@ -208,20 +208,20 @@ export const pwStyles = `
     height: 20px;
   }
   .pw-skill-card:hover .pw-skill-icon-wrap {
-    color: rgba(236,229,214,0.85);
-    border-color: rgba(236,229,214,0.3);
+    color: rgba(39,33,29,0.85);
+    border-color: rgba(39,33,29,0.58);
     transform: scale(1.05);
   }
   .pw-skill-title {
     font-family: var(--font-outfit);
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--text-primary);
+    color: rgba(39,33,29,0.92);
   }
   .pw-skill-desc {
     font-family: var(--font-outfit);
     font-size: 0.82rem;
-    color: rgba(255,255,255,0.35);
+    color: rgba(39,33,29,0.60);
     line-height: 1.65;
   }
 
@@ -248,26 +248,26 @@ export const pwStyles = `
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 1px solid rgba(236,229,214,0.2);
+    border: 1px solid rgba(39,33,29,0.2);
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: var(--font-outfit);
     font-size: 0.7rem;
     font-weight: 600;
-    color: rgba(236,229,214,0.7);
-    background: rgba(236,229,214,0.04);
+    color: rgba(39,33,29,0.7);
+    background: rgba(39,33,29,0.04);
     flex-shrink: 0;
     transition: border-color 0.3s ease, background 0.3s ease;
   }
   .pw-step:hover .pw-step-dot {
-    border-color: rgba(236,229,214,0.45);
-    background: rgba(236,229,214,0.08);
+    border-color: rgba(39,33,29,0.65);
+    background: rgba(39,33,29,0.08);
   }
   .pw-step-line {
     width: 1px;
     flex: 1;
-    background: linear-gradient(to bottom, rgba(236,229,214,0.15), transparent);
+    background: linear-gradient(to bottom, rgba(39,33,29,0.15), transparent);
     min-height: 2rem;
   }
   .pw-step-content {
@@ -278,13 +278,13 @@ export const pwStyles = `
     font-family: var(--font-outfit);
     font-size: 1rem;
     font-weight: 600;
-    color: var(--text-primary);
+    color: rgba(39,33,29,0.92);
     margin-bottom: 0.4rem;
   }
   .pw-step-desc {
     font-family: var(--font-outfit);
     font-size: 0.82rem;
-    color: rgba(255,255,255,0.35);
+    color: rgba(39,33,29,0.60);
     line-height: 1.65;
   }
 
@@ -312,23 +312,23 @@ export const pwStyles = `
     font-size: 1.2rem;
     font-weight: 300;
     font-style: italic;
-    color: rgba(236,229,214,0.12);
+    color: rgba(39,33,29,0.12);
     line-height: 1;
   }
   .pw-profile-title {
     font-family: var(--font-outfit);
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--text-primary);
+    color: rgba(39,33,29,0.92);
   }
   .pw-profile-desc {
     font-family: var(--font-outfit);
     font-size: 0.82rem;
-    color: rgba(255,255,255,0.35);
+    color: rgba(39,33,29,0.60);
     line-height: 1.65;
   }
   .pw-profile-card:hover .pw-profile-index {
-    color: rgba(236,229,214,0.25);
+    color: rgba(39,33,29,0.58);
   }
 
   .pw-benefits-grid {
@@ -345,8 +345,8 @@ export const pwStyles = `
   }
   .pw-benefit-card {
     padding: 1.75rem;
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(255,255,255,0.04);
+    background: #F7F4EE;
+    border: 1px solid rgba(39,33,29,0.04);
     border-radius: 6px;
     display: flex;
     flex-direction: column;
@@ -354,8 +354,8 @@ export const pwStyles = `
     transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
   }
   .pw-benefit-card:hover {
-    background: rgba(255,255,255,0.035);
-    border-color: rgba(236,229,214,0.1);
+    background: #F7F4EE;
+    border-color: rgba(39,33,29,0.1);
     transform: translateY(-2px);
   }
   .pw-benefit-icon-wrap {
@@ -364,23 +364,23 @@ export const pwStyles = `
     display: flex;
     align-items: center;
     justify-content: center;
-    color: rgba(236,229,214,0.25);
+    color: rgba(39,33,29,0.58);
     transition: color 0.3s ease;
   }
   .pw-benefit-icon-wrap svg { width: 22px; height: 22px; }
   .pw-benefit-card:hover .pw-benefit-icon-wrap {
-    color: rgba(236,229,214,0.65);
+    color: rgba(39,33,29,0.65);
   }
   .pw-benefit-title {
     font-family: var(--font-outfit);
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--text-primary);
+    color: rgba(39,33,29,0.92);
   }
   .pw-benefit-desc {
     font-family: var(--font-outfit);
     font-size: 0.78rem;
-    color: rgba(255,255,255,0.3);
+    color: rgba(39,33,29,0.58);
     line-height: 1.6;
   }
 
@@ -407,7 +407,7 @@ export const pwStyles = `
     font-family: var(--font-cormorant);
     font-size: clamp(2rem, 4vw, 3.2rem);
     font-weight: 400;
-    color: var(--text-primary);
+    color: rgba(39,33,29,0.92);
     line-height: 1.12;
     letter-spacing: -0.02em;
     max-width: 620px;
@@ -415,17 +415,17 @@ export const pwStyles = `
   }
   .pw-cta-title em {
     font-style: italic;
-    color: rgba(236,229,214,0.85);
+    color: rgba(39,33,29,0.85);
   }
   .pw-cta-rule {
     width: 40px;
     height: 1px;
-    background: rgba(236,229,214,0.3);
+    background: rgba(39,33,29,0.58);
   }
   .pw-cta-desc {
     font-family: var(--font-outfit);
     font-size: 0.85rem;
-    color: rgba(255,255,255,0.35);
+    color: rgba(39,33,29,0.60);
     max-width: 460px;
     line-height: 1.7;
   }

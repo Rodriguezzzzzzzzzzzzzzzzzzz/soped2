@@ -44,11 +44,13 @@ export default function Footer() {
           <div className="md:col-span-2">
             <div className="flex items-center gap-4 mb-5">
               <img
-                src="/soped.svg"
-                alt="SoPeD Logo"
+                src="/soped-dark.png"
+                alt=""
+                width={64}
+                height={64}
                 style={{
-                  width: '85px',
-                  height: '85px',
+                  width: '64px',
+                  height: '64px',
                   objectFit: 'contain',
                   flexShrink: 0,
                 }}
@@ -87,7 +89,7 @@ export default function Footer() {
 
           {/* Platform */}
           <div>
-            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(236,229,214,0.7)', marginBottom: '1rem' }}>
+            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#27211D', marginBottom: '1rem' }}>
               Plataforma
             </p>
             <div className="flex flex-col gap-3">
@@ -107,7 +109,7 @@ export default function Footer() {
 
           {/* Institución */}
           <div>
-            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(236,229,214,0.7)', marginBottom: '1rem' }}>
+            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#27211D', marginBottom: '1rem' }}>
               Institución
             </p>
             <div className="flex flex-col gap-3">
@@ -126,13 +128,13 @@ export default function Footer() {
 
           {/* Contacto */}
           <div>
-            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(236,229,214,0.7)', marginBottom: '1rem' }}>
+            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#27211D', marginBottom: '1rem' }}>
               Contacto
             </p>
-            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.4)', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.82rem', color: 'rgba(39,33,29,0.62)', lineHeight: 1.7 }}>
               presidencia@soped.pe
             </p>
-            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.4)', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.82rem', color: 'rgba(39,33,29,0.62)', lineHeight: 1.7 }}>
               Cusco, Perú
             </p>
           </div>

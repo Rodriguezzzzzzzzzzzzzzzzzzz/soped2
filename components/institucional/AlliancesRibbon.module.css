@@ -1,0 +1,171 @@
+/* «Instituciones aliadas»: cuadrícula estática dentro del contenedor
+   habitual (.soped-container), integrada con el sistema oscuro de la web.
+   Las tarjetas reutilizan la superficie, el borde y el radio de las
+   tarjetas de «Nuestros programas» (--surface-0, rgba(255,255,255,0.06),
+   --radius-lg). No existen versiones oficiales de estos logos para fondo
+   oscuro (son marcas azul marino/negro sobre transparente), así que el
+   marfil se conserva solo como soporte compacto del logo dentro de cada
+   tarjeta, sin filtros ni recoloreados. Excepción: el logotipo de
+   Mentoría Firma Legal es dorado con wordmark blanco y necesita un
+   soporte oscuro para conservar contraste y legibilidad. */
+
+.section {
+  padding: clamp(2.75rem, 5vw, 4rem) 0 clamp(2.75rem, 5vw, 3.75rem);
+  background: var(--pub-bg, #ffffff);
+  color: var(--pub-ink, #27211d);
+  border-top: 1px solid var(--pub-line, rgba(39, 33, 29, 0.12));
+  border-bottom: 1px solid var(--pub-line, rgba(39, 33, 29, 0.12));
+}
+
+.heading { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+
+.heading p { margin-bottom: 0.85rem; }
+
+.title {
+  margin: 0;
+  color: var(--pub-ink, #27211d);
+  font-family: var(--font-cormorant);
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.title em { font-style: italic; font-weight: 400; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item { min-width: 0; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 1.625rem 1.375rem 1.5rem;
+  background: var(--pub-surface, #faf8f4);
+  border: 1px solid var(--pub-line, rgba(39, 33, 29, 0.12));
+  border-radius: var(--radius-lg, 12px);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.25s ease;
+}
+
+.card:hover {
+  /* Mismo borde que el hover de las tarjetas de programas, sin
+     desplazamiento, sombra ni degradado. */
+  border-color: rgba(160, 16, 40, 0.38);
+}
+
+/* Una alianza sin URL pública confirmada se muestra como tarjeta
+   informativa, sin comportamiento de enlace. */
+.card[data-static='true'] { cursor: default; }
+.card[data-static='true']:hover { border-color: var(--pub-line, rgba(39, 33, 29, 0.12)); }
+
+.card:focus-visible {
+  outline: 2px solid var(--pub-red, #a01028);
+  outline-offset: 3px;
+}
+
+/* Soporte de altura uniforme y ancho completo de la tarjeta, para que
+   los logos de distinta proporción queden centrados y alineados. */
+.logoSupport {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 6.75rem;
+  max-width: 100%;
+  padding: 0.625rem 1.125rem;
+  background: #ffffff;
+  border: 1px solid rgba(39, 33, 29, 0.08);
+  border-radius: var(--radius-md, 6px);
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+/* El wordmark blanco de Mentoría exige fondo oscuro; el resto de marcas
+   mantiene el soporte marfil para no alterar su color corporativo. */
+.card[data-institution='mentoria'] .logoSupport {
+  background: #1c0408;
+  border-color: rgba(236, 229, 214, 0.18);
+}
+
+/* Logotipos anchos (ICAC, GYAct y Mentoría): se equilibran por anchura.
+   Emblema CCC (aspecto ≈1,3): se equilibra por altura. El 100% final
+   evita que un logo desborde su soporte en la cuadrícula de 4 columnas. */
+.card[data-institution='icac'] .logo { max-width: min(232px, 100%); max-height: 66px; }
+.card[data-institution='ccc'] .logo { max-width: min(118px, 100%); max-height: 88px; }
+.card[data-institution='gyact'] .logo { max-width: min(232px, 100%); max-height: 70px; }
+.card[data-institution='mentoria'] .logo { max-width: min(210px, 100%); max-height: 80px; }
+
+.name {
+  margin-top: 1.125rem;
+  min-height: 3.2em;
+  font-family: var(--font-outfit);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: rgba(39,33,29,0.7);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .logoSupport { height: 7.25rem; }
+
+  .card[data-institution='icac'] .logo { max-width: min(244px, 100%); max-height: 70px; }
+  .card[data-institution='ccc'] .logo { max-width: min(128px, 100%); max-height: 96px; }
+  .card[data-institution='gyact'] .logo { max-width: min(244px, 100%); max-height: 74px; }
+  .card[data-institution='mentoria'] .logo { max-width: min(230px, 100%); max-height: 88px; }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .logoSupport { height: 7.5rem; }
+
+  .card[data-institution='icac'] .logo { max-width: min(250px, 100%); max-height: 72px; }
+  .card[data-institution='ccc'] .logo { max-width: min(136px, 100%); max-height: 100px; }
+  .card[data-institution='gyact'] .logo { max-width: min(250px, 100%); max-height: 76px; }
+  .card[data-institution='mentoria'] .logo { max-width: min(240px, 100%); max-height: 92px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}

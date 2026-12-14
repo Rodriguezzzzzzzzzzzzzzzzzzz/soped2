@@ -1,0 +1,3 @@
+proyecto_id,nombre,descripcion,director_persona_id,estado,fecha_inicio,fecha_fin
+PRO-001,Proyecto Piloto Mi SoPeD,Proyecto sintético para validar permisos y tareas.,PER-002,activo,2027-01-05,2027-06-30
+PRO-002,Proyecto Ajeno,Proyecto sintético para probar aislamiento entre directores.,PER-007,activo,2027-01-06,2027-06-30

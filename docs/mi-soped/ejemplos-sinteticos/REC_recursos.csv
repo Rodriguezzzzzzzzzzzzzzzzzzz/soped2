@@ -1,0 +1,3 @@
+recurso_id,titulo,tipo,url,ambito_tipo,ambito_id,visible_para,orden
+REC-001,Reglamento del piloto (sintético),documento,,grupo,GRU-001,"profesor,alumno",1
+REC-002,Carpeta del proyecto piloto,carpeta,,proyecto,PRO-001,"director_proyecto,staff",1

@@ -9,7 +9,6 @@ import {
   setPersistence,
   browserLocalPersistence,
   browserSessionPersistence,
-  fetchSignInMethodsForEmail,
   updateProfile,
   type ActionCodeSettings,
   type User as FirebaseUser,
@@ -32,7 +31,7 @@ const ACTION_CODE_SETTINGS: ActionCodeSettings = {
 }
 
 const FIREBASE_ERROR_MESSAGES: Record<string, string> = {
-  'auth/email-already-in-use': 'Este correo ya está registrado.',
+  'auth/email-already-in-use': 'No se pudo completar el registro. Verifica tus datos e inténtalo de nuevo.',
   'auth/invalid-credential': 'Credenciales inválidas.',
   'auth/user-not-found': 'Credenciales inválidas.',
   'auth/wrong-password': 'Credenciales inválidas.',
@@ -131,7 +130,7 @@ export const AuthService = {
   async login(
     email: string,
     password: string,
-    rememberMe: boolean = true
+    rememberMe: boolean = false
   ): Promise<AuthResult> {
     const sanitizedEmail = sanitizeInput(email.trim().toLowerCase())
 
@@ -234,30 +233,6 @@ export const AuthService = {
       return { success: true }
     } catch (error) {
       return { success: false, error: getFirebaseErrorMessage(error) }
-    }
-  },
-
-  async checkEmailExists(email: string): Promise<boolean> {
-    try {
-      const methods = await fetchSignInMethodsForEmail(auth, sanitizeInput(email.trim().toLowerCase()))
-      return methods.length > 0
-    } catch {
-      return false
-    }
-  },
-
-  async checkDuplicateEmail(email: string): Promise<{ isDuplicate: boolean }> {
-    const sanitized = sanitizeInput(email.trim().toLowerCase())
-    const emailCheck = validateEmail(sanitized)
-    if (!emailCheck.valid) {
-      return { isDuplicate: false }
-    }
-
-    try {
-      const methods = await fetchSignInMethodsForEmail(auth, sanitized)
-      return { isDuplicate: methods.length > 0 }
-    } catch {
-      return { isDuplicate: false }
     }
   },
 

@@ -237,7 +237,7 @@ export default function VerifyEmailPage() {
                     width: '100%',
                     padding: '0.8rem 1.5rem',
                     background: '#A01028',
-                    color: '#fff',
+                    color: '#27211D',
                     border: 'none',
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.82rem',
@@ -315,7 +315,7 @@ export default function VerifyEmailPage() {
                     width: '100%',
                     padding: '0.8rem 1.5rem',
                     background: '#A01028',
-                    color: '#fff',
+                    color: '#27211D',
                     border: 'none',
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.82rem',
@@ -342,16 +342,16 @@ export default function VerifyEmailPage() {
                     border: '1px solid rgba(160,16,40,0.15)',
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.78rem',
-                    color: 'rgba(160,16,40,0.5)',
+                    color: 'rgba(160,16,40,0.10)',
                     cursor: 'pointer',
                     transition: 'color 0.2s ease, border-color 0.2s ease',
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.color = '#A01028'
-                    e.currentTarget.style.borderColor = 'rgba(160,16,40,0.3)'
+                    e.currentTarget.style.borderColor = 'rgba(160,16,40,0.08)'
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.color = 'rgba(160,16,40,0.5)'
+                    e.currentTarget.style.color = 'rgba(160,16,40,0.10)'
                     e.currentTarget.style.borderColor = 'rgba(160,16,40,0.15)'
                   }}
                 >
@@ -372,7 +372,7 @@ export default function VerifyEmailPage() {
                     cursor: 'pointer',
                     transition: 'color 0.2s ease',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(160,16,40,0.5)')}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(160,16,40,0.10)')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(44,24,16,0.35)')}
                 >
                   Volver al inicio de sesión
@@ -385,7 +385,7 @@ export default function VerifyEmailPage() {
             style={{
               fontFamily: 'var(--font-outfit)',
               fontSize: '0.68rem',
-              color: 'rgba(160,16,40,0.35)',
+              color: 'rgba(160,16,40,0.12)',
               textAlign: 'center',
               marginTop: '2rem',
               letterSpacing: '0.04em',

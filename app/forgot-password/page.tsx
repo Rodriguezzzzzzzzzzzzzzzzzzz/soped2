@@ -33,139 +33,62 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        background: 'transparent',
-      }}
-    >
+    <div className="auth-shell" style={{ minHeight: '100vh', display: 'flex', background: '#FFFFFF' }}>
+      <style jsx>{`
+        .auth-brand { flex: 0 0 42%; display: flex; flex-direction: column; justify-content: center; padding: 4rem 3rem; background: var(--pub-surface); }
+        @media (max-width: 900px) {
+          .auth-shell { flex-direction: column; }
+          .auth-form { order: -1; flex: none !important; padding: 1.75rem 1.25rem !important; }
+          .auth-brand { flex: none !important; padding: 1.5rem !important; }
+          .auth-brand img { width: 52px !important; height: 52px !important; margin-bottom: 0.7rem !important; }
+          .auth-brand h1 { font-size: 1.45rem !important; margin-bottom: 0.5rem !important; }
+          .auth-brand > div > div { display: none; }
+                    .auth-brand p { display: none; }
+        }
+        @media (max-width: 480px) {
+          .auth-form > div > div { padding: 1.5rem 1.25rem !important; }
+        }
+      `}</style>
       {/* ─── Brand panel ─── */}
-      <div
-        style={{
-          flex: '0 0 42%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          padding: '4rem 3rem',
-          position: 'relative',
-          overflow: 'hidden',
-          background:
-            'linear-gradient(160deg, #A01028 0%, #B01030 15%, #F0E7D5 45%, #FEFCEF 80%, #FEFCEF 100%)',
-        }}
-      >
-        <div
-          style={{
-            position: 'absolute',
-            top: '-20%',
-            right: '-5%',
-            width: '600px',
-            height: '600px',
-            background: 'radial-gradient(circle, rgba(160,16,40,0.30) 0%, transparent 65%)',
-            borderRadius: '50%',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '-10%',
-            left: '-5%',
-            width: '500px',
-            height: '500px',
-            background: 'radial-gradient(circle, rgba(160,16,40,0.18) 0%, transparent 65%)',
-            borderRadius: '50%',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            top: '0',
-            left: '20%',
-            width: '400px',
-            height: '300px',
-            background: 'radial-gradient(circle, rgba(240,231,213,0.25) 0%, transparent 70%)',
-            borderRadius: '50%',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            left: '-40px',
-            bottom: '5%',
-            fontFamily: 'var(--font-cormorant)',
-            fontSize: 'clamp(200px, 20vw, 320px)',
-            fontWeight: 700,
-            color: 'rgba(160,16,40,0.09)',
-            lineHeight: 1,
-            userSelect: 'none',
-            pointerEvents: 'none',
-          }}
-        >
-          D
-        </div>
-        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', maxWidth: 380 }}>
+      <div className="auth-brand">
+        <div style={{ maxWidth: 380 }}>
           <img
-            src="/soped.svg"
-            alt="SoPeD"
-            style={{
-              width: 100,
-              height: 100,
-              objectFit: 'contain',
-              display: 'block',
-              margin: '0 auto 1.5rem',
-            }}
+            src="/soped-dark.png"
+            alt=""
+            width={84}
+            height={84}
+            style={{ objectFit: 'contain', display: 'block', marginBottom: '1.4rem' }}
           />
           <h1
             style={{
               fontFamily: 'var(--font-cormorant)',
-              fontSize: 'clamp(1.8rem, 2.5vw, 2.4rem)',
-              fontWeight: 600,
-              color: '#2C1810',
-              letterSpacing: '0.02em',
-              marginBottom: '0.4rem',
+              fontSize: 'clamp(1.9rem, 2.6vw, 2.5rem)',
+              fontWeight: 500,
+              color: '#27211D',
+              letterSpacing: '0.01em',
+              lineHeight: 1.15,
+              marginBottom: '0.9rem',
             }}
           >
             Sociedad Peruana de Debate
           </h1>
+          <div style={{ width: 50, height: 2, background: '#A01028', marginBottom: '1.4rem' }} />
           <p
             style={{
               fontFamily: 'var(--font-outfit)',
-              fontSize: '0.72rem',
-              fontWeight: 400,
-              color: 'rgba(160,16,40,0.7)',
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              marginBottom: '2rem',
-            }}
-          />
-          <div
-            style={{
-              width: 50,
-              height: 2,
-              background: '#A01028',
-              margin: '0 auto 2rem',
-            }}
-          />
-          <p
-            style={{
-              fontFamily: 'var(--font-outfit)',
-              fontSize: '0.9rem',
-              color: 'rgba(44,24,16,0.55)',
-              lineHeight: 1.7,
-              fontWeight: 300,
+              fontSize: '0.95rem',
+              color: 'rgba(39,33,29,0.68)',
+              lineHeight: 1.75,
             }}
           >
-            Accede a tu espacio académico y continúa tu formación en liderazgo, debate y pensamiento crítico.
+            Te ayudaremos a restablecer el acceso a tu cuenta de SoPeD.
           </p>
         </div>
       </div>
 
       {/* ─── Form panel ─── */}
       <div
+        className="auth-form"
         style={{
           flex: '0 0 58%',
           display: 'flex',
@@ -173,14 +96,16 @@ export default function ForgotPasswordPage() {
           justifyContent: 'center',
           alignItems: 'center',
           padding: '4rem 3rem',
-          background: '#FEFCEF',
+          background: '#FFFFFF',
         }}
       >
         <div style={{ width: '100%', maxWidth: 420 }}>
           <div
             style={{
               background: '#fff',
-              border: '1px solid rgba(160,16,40,0.10)',
+              border: '1px solid rgba(39,33,29,0.12)',
+              borderRadius: 16,
+              overflow: 'hidden',
               padding: '2.5rem 2.5rem 2rem',
               position: 'relative',
             }}
@@ -201,7 +126,7 @@ export default function ForgotPasswordPage() {
                   fontFamily: 'var(--font-cormorant)',
                   fontSize: '1.6rem',
                   fontWeight: 600,
-                  color: '#2C1810',
+                  color: '#27211D',
                   marginBottom: '0.35rem',
                 }}
               >
@@ -211,7 +136,7 @@ export default function ForgotPasswordPage() {
                 style={{
                   fontFamily: 'var(--font-outfit)',
                   fontSize: '0.82rem',
-                  color: 'rgba(44,24,16,0.45)',
+                  color: 'rgba(39,33,29,0.68)',
                   fontWeight: 300,
                 }}
               >
@@ -235,7 +160,7 @@ export default function ForgotPasswordPage() {
                     style={{
                       fontFamily: 'var(--font-outfit)',
                       fontSize: '0.78rem',
-                      color: 'rgba(56,142,60,0.85)',
+                      color: 'var(--state-success)',
                       lineHeight: 1.6,
                     }}
                   >
@@ -249,7 +174,7 @@ export default function ForgotPasswordPage() {
                     width: '100%',
                     padding: '0.8rem 1.5rem',
                     background: '#A01028',
-                    color: '#fff',
+                    color: '#FFFFFF',
                     border: 'none',
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.82rem',
@@ -276,7 +201,7 @@ export default function ForgotPasswordPage() {
                       fontWeight: 500,
                       letterSpacing: '0.08em',
                       textTransform: 'uppercase',
-                      color: 'rgba(44,24,16,0.55)',
+                      color: 'rgba(39,33,29,0.74)',
                       marginBottom: '0.5rem',
                     }}
                   >
@@ -287,9 +212,10 @@ export default function ForgotPasswordPage() {
                     style={{
                       width: '100%',
                       padding: '0.75rem 1rem',
-                      background: '#FEFCEF',
-                      border: '1px solid rgba(160,16,40,0.12)',
-                      color: '#2C1810',
+                      background: '#FFFFFF',
+                      border: '1px solid rgba(39,33,29,0.18)',
+                      borderRadius: 10,
+                      color: '#27211D',
                       fontFamily: 'var(--font-outfit)',
                       fontSize: '0.88rem',
                       outline: 'none',
@@ -300,7 +226,7 @@ export default function ForgotPasswordPage() {
                       e.target.style.boxShadow = '0 0 0 3px rgba(160,16,40,0.12)'
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(160,16,40,0.12)'
+                      e.target.style.borderColor = 'rgba(39,33,29,0.72)'
                       e.target.style.boxShadow = 'none'
                     }}
                     placeholder="tu@email.com"
@@ -336,7 +262,7 @@ export default function ForgotPasswordPage() {
                     width: '100%',
                     padding: '0.8rem 1.5rem',
                     background: '#A01028',
-                    color: '#fff',
+                    color: '#FFFFFF',
                     border: 'none',
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.82rem',
@@ -363,12 +289,12 @@ export default function ForgotPasswordPage() {
                     border: 'none',
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.78rem',
-                    color: 'rgba(160,16,40,0.5)',
+                    color: 'rgba(39,33,29,0.62)',
                     cursor: 'pointer',
                     transition: 'color 0.2s ease',
                   }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#A01028')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(160,16,40,0.5)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(39,33,29,0.62)')}
                 >
                   Volver al inicio de sesión
                 </button>
@@ -380,7 +306,7 @@ export default function ForgotPasswordPage() {
             style={{
               fontFamily: 'var(--font-outfit)',
               fontSize: '0.68rem',
-              color: 'rgba(160,16,40,0.35)',
+              color: 'rgba(39,33,29,0.72)',
               textAlign: 'center',
               marginTop: '2rem',
               letterSpacing: '0.04em',

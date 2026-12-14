@@ -1,0 +1,4 @@
+participacion_id,proyecto_id,persona_id,rol_en_proyecto,fecha_inicio,fecha_fin,estado
+PAR-001,PRO-001,PER-002,directora,2027-01-05,,activa
+PAR-002,PRO-001,PER-006,staff,2027-01-06,,activa
+PAR-003,PRO-002,PER-007,directora,2027-01-06,,activa

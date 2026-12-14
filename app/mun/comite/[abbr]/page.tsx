@@ -129,7 +129,7 @@ export default async function CommitteePage({ params }: any) {
     return (
       <Layout>
         <div style={{ padding: '8rem 2rem', textAlign: 'center' }}>
-          <h1 style={{ color: '#fff' }}>Comité no encontrado</h1>
+          <h1 style={{ color: '#27211D' }}>Comité no encontrado</h1>
         </div>
       </Layout>
     )
@@ -145,8 +145,8 @@ export default async function CommitteePage({ params }: any) {
           min-height: 48px;
           margin-top: 1.6rem;
           padding: 0.85rem 2.2rem;
-          background: #ECE5D6;
-          color: #0F0A0B;
+          background: #A01028;
+          color: #FFFFFF;
           font-family: var(--font-outfit, sans-serif);
           font-size: 0.82rem;
           font-weight: 600;
@@ -160,7 +160,7 @@ export default async function CommitteePage({ params }: any) {
           transition: background 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
         }
         .mun-comite-cta:hover {
-          background: #ECE5D6;
+          background: #7E0C20;
           transform: translateY(-2px);
           box-shadow: 0 8px 28px rgba(236, 229, 214, 0.35);
         }
@@ -169,7 +169,7 @@ export default async function CommitteePage({ params }: any) {
           transition-duration: 0.06s;
         }
         .mun-comite-cta:focus-visible {
-          outline: 2px solid rgba(236, 229, 214, 0.6);
+          outline: 2px solid #A01028;
           outline-offset: 3px;
         }
         .mun-comite-cta svg {
@@ -188,63 +188,32 @@ export default async function CommitteePage({ params }: any) {
 
       <section
         style={{
-          padding: '9rem 0 6rem',
+          padding: 'clamp(2.5rem, 6vw, 5rem) 0 4.5rem',
           minHeight: '100vh', 
-          backgroundColor: '#0F0A0B',
+          backgroundColor: '#FFFFFF',
           background:
-            'radial-gradient(circle at top right, rgba(236,229,214,0.08), transparent 28%)',
+            '#FFFFFF',
         }}
       >
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
 
           {/* HEADER */}
           <div
-            className="glass"
             style={{
-              padding: '4rem',
+              padding: 'clamp(1.5rem, 6vw, 4rem)',
               marginBottom: '2.5rem',
-              border: '1px solid rgba(255,255,255,0.06)',
-              background: 'linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02))',
+              border: '1px solid rgba(39,33,29,0.12)',
+              background: '#FAF8F4',
               backdropFilter: 'blur(14px)',
               WebkitBackdropFilter: 'blur(14px)',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.28)',
+              boxShadow: 'none',
               position: 'relative',
               overflow: 'hidden',
             }}
           >
-            <div
-              style={{
-                position: 'absolute',
-                right: '-260px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: '520px',
-                height: '520px',
-                opacity: 0.035,
-                pointerEvents: 'none',
-                zIndex: 0,
-                overflow: 'hidden',
-                display: 'flex',
-                justifyContent: 'flex-start',
-                alignItems: 'center',
-              }}
-            >
-              <img
-                src="/soped.svg"
-                alt="SoPeD"
-                draggable={false}
-                style={{
-                  objectFit: 'contain',
-                  width: '520px',
-                  height: '520px',
-                  marginLeft: 0,
-                  display: 'block',
-                }}
-              />
-            </div>
             <p
               style={{
-                color: '#ECE5D6',
+                color: '#A01028',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 fontSize: '0.8rem',
@@ -269,7 +238,7 @@ export default async function CommitteePage({ params }: any) {
               <div
                 style={{
                   flex: 1,
-                  minWidth: '280px',
+                  minWidth: 'min(280px, 100%)',
                   position: 'relative',
                   zIndex: 2,
                 }}
@@ -277,10 +246,10 @@ export default async function CommitteePage({ params }: any) {
                 <h1
                   style={{
                     fontFamily: 'var(--font-cormorant)',
-                    fontSize: '4.5rem',
+                    fontSize: 'clamp(2.6rem, 9vw, 4.5rem)',
                     lineHeight: 1,
                     letterSpacing: '-0.03em',
-                    color: '#fff',
+                    color: '#27211D',
                     marginBottom: '0.8rem',
                   }}
                 >
@@ -289,17 +258,17 @@ export default async function CommitteePage({ params }: any) {
 
                 <p
                   style={{
-                    color: 'rgba(255,255,255,0.45)',
+                    color: 'rgba(39,33,29,0.7)',
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase',
                     fontSize: '0.78rem',
                   }}
                 >
-                  SoPeD MUN 2026 Committee
+                  SoPeD MUN 2027 Committee
                 </p>
                 <p
                   style={{
-                    color: 'rgba(255,255,255,0.7)',
+                    color: 'rgba(39,33,29,0.8)',
                     lineHeight: 1.8,
                     maxWidth: '700px',
                     marginTop: '1.2rem',
@@ -341,7 +310,7 @@ export default async function CommitteePage({ params }: any) {
                     position: 'absolute',
                     inset: 0,
                     borderRadius: '50%',
-                    background: 'rgba(236,229,214,0.06)',
+                    background: 'rgba(160,16,40,0.06)',
                     filter: 'blur(30px)',
                   }}
                 />
@@ -371,13 +340,12 @@ export default async function CommitteePage({ params }: any) {
               }}
             >
               <span
-                className="glass"
                 style={{
                   padding: '0.9rem 1.15rem',
                   borderRadius: '14px',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  background: 'rgba(255,255,255,0.03)',
-                  color: 'rgba(255,255,255,0.82)',
+                  border: '1px solid rgba(39,33,29,0.14)',
+                  background: '#FFFFFF',
+                  color: '#27211D',
                   fontSize: '0.92rem',
                   backdropFilter: 'blur(10px)',
                 }}
@@ -386,13 +354,12 @@ export default async function CommitteePage({ params }: any) {
               </span>
 
               <span
-                className="glass"
                 style={{
                   padding: '0.9rem 1.15rem',
                   borderRadius: '14px',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  background: 'rgba(255,255,255,0.03)',
-                  color: 'rgba(255,255,255,0.82)',
+                  border: '1px solid rgba(39,33,29,0.14)',
+                  background: '#FFFFFF',
+                  color: '#27211D',
                   fontSize: '0.92rem',
                   backdropFilter: 'blur(10px)',
                 }}
@@ -420,17 +387,17 @@ export default async function CommitteePage({ params }: any) {
             ].map((item) => (
               <div
                 key={item}
-                className="glass glass-hover"
+                className="glass--light"
                 style={{
                   padding: '2rem',
-                  minHeight: '180px',
-                  cursor: 'pointer',
+                  minHeight: 0,
+                  cursor: 'default',
                 }}
               >
                 <h3
                   style={{
-                    color: '#fff',
-                    marginBottom: '1rem',
+                    color: '#27211D',
+                    marginBottom: '0.6rem',
                     fontSize: '1.1rem',
                   }}
                 >
@@ -439,7 +406,7 @@ export default async function CommitteePage({ params }: any) {
 
                 <p
                   style={{
-                    color: 'rgba(255,255,255,0.45)',
+                    color: 'rgba(39,33,29,0.72)',
                     lineHeight: 1.7,
                     fontSize: '0.9rem',
                   }}

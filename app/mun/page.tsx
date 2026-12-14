@@ -65,16 +65,16 @@ export default function MunPage() {
       <style jsx global>{`
         /* ── TOKENS ─────────────────────────────────────────── */
         :root {
-          --mun-gold:      #ECE5D6;
-          --mun-gold-dim:  rgba(236,229,214,0.18);
-          --mun-gold-mid:  rgba(236,229,214,0.55);
-          --mun-dark:      #0F0A0B;
-          --mun-darker:    #1A0A0D;
-          --mun-glass:     rgba(255,255,255,0.04);
-          --mun-glass-b:   rgba(255,255,255,0.08);
-          --mun-text:      rgba(255,255,255,0.82);
-          --mun-muted:     rgba(255,255,255,0.38);
-          --mun-border:    rgba(255,255,255,0.07);
+          --mun-gold:      #A01028;
+          --mun-gold-dim:  rgba(160,16,40,0.14);
+          --mun-gold-mid:  #A01028;
+          --mun-dark:      #FFFFFF;
+          --mun-darker:    #F7F4EE;
+          --mun-glass:     #FFFFFF;
+          --mun-glass-b:   #F7F4EE;
+          --mun-text:      rgba(39,33,29,0.88);
+          --mun-muted:     rgba(39,33,29,0.74);
+          --mun-border:    rgba(39,33,29,0.12);
         }
 
         /* ── REVEAL ANIMATION ───────────────────────────────── */
@@ -122,7 +122,7 @@ export default function MunPage() {
           display: flex;
           align-items: center;
           overflow: hidden;
-          background: radial-gradient(circle at top, rgba(236,229,214,0.08), transparent 45%);
+          background: radial-gradient(circle at top, rgba(39,33,29,0.08), transparent 45%);
         }
         .mun-hero-video {
           position: absolute;
@@ -175,7 +175,7 @@ export default function MunPage() {
           font-family: var(--font-cormorant, Georgia, serif);
           font-size: clamp(3.8rem, 8vw, 7rem);
           font-weight: 400;
-          color: #fff;
+          color: #27211D;
           line-height: 1.02;
           margin: 0 0 0.3rem;
           letter-spacing: -0.01em;
@@ -197,7 +197,7 @@ export default function MunPage() {
         .mun-hero-desc {
           font-family: var(--font-outfit, sans-serif);
           font-size: 1.05rem;
-          color: rgba(255,255,255,0.58);
+          color: rgba(39,33,29,0.58);
           line-height: 1.9;
           max-width: 660px;
           margin: 0 auto 2.6rem;
@@ -216,7 +216,7 @@ export default function MunPage() {
           display: inline-block;
           padding: 0.85rem 2.2rem;
           background: var(--mun-gold);
-          color: #0F0A0B;
+          color: #FFFFFF;
           font-family: var(--font-outfit, sans-serif);
           font-size: 0.82rem;
           font-weight: 600;
@@ -227,15 +227,15 @@ export default function MunPage() {
           cursor: pointer;
         }
         .mun-btn-primary:hover {
-          background: #ECE5D6;
+          background: #E9E2D4;
           transform: translateY(-2px);
-          box-shadow: 0 8px 28px rgba(236,229,214,0.35);
+          box-shadow: 0 8px 28px rgba(39,33,29,0.74);
         }
         .mun-btn-secondary {
           display: inline-block;
           padding: 0.85rem 2.2rem;
-          border: 1px solid rgba(236,229,214,0.4);
-          color: rgba(255,255,255,0.75);
+          border: 1px solid rgba(39,33,29,0.62);
+          color: rgba(39,33,29,0.75);
           font-family: var(--font-outfit, sans-serif);
           font-size: 0.82rem;
           font-weight: 500;
@@ -255,7 +255,7 @@ export default function MunPage() {
         .mun-stats-strip {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          background: rgba(15,10,11,0.6);
+          background: #F7F4EE;
           backdrop-filter: blur(12px);
         }
         .mun-stat-item {
@@ -270,7 +270,7 @@ export default function MunPage() {
         .mun-stat-item:last-child { border-right: none; }
         .mun-stat-item:hover {
           transform: translateY(-6px);
-          background: rgba(236,229,214,0.06);
+          background: rgba(39,33,29,0.06);
         }
         .mun-stat-number {
           font-family: var(--font-cormorant, Georgia, serif);
@@ -318,7 +318,7 @@ export default function MunPage() {
           font-family: var(--font-cormorant, Georgia, serif);
           font-size: clamp(2.2rem, 4.5vw, 3.4rem);
           font-weight: 400;
-          color: #fff;
+          color: #27211D;
           line-height: 1.12;
           margin: 0 0 1.4rem;
         }
@@ -367,7 +367,7 @@ export default function MunPage() {
           font-family: var(--font-outfit, sans-serif);
           font-size: 0.87rem;
           font-weight: 600;
-          color: #fff;
+          color: #27211D;
           margin-bottom: 0.3rem;
           letter-spacing: 0.04em;
         }
@@ -399,7 +399,7 @@ export default function MunPage() {
           cursor: pointer;
         }
         .mun-committee-row:hover {
-          background: rgba(236,229,214,0.06);
+          background: rgba(39,33,29,0.06);
           border-color: var(--mun-gold-dim);
           transform: translateX(5px);
           box-shadow: 0 18px 40px rgba(0,0,0,.28);
@@ -413,11 +413,11 @@ export default function MunPage() {
           width: 72px;
           height: 72px;
           object-fit: contain;
-          filter: drop-shadow(0 0 8px rgba(236,229,214,0.15));
+          filter: drop-shadow(0 0 8px rgba(39,33,29,0.15));
           transition: filter 0.22s ease;
         }
         .mun-committee-row:hover .mun-committee-logo img {
-          filter: drop-shadow(0 0 12px rgba(236,229,214,0.35));
+          filter: drop-shadow(0 0 12px rgba(39,33,29,0.74));
         }
         .mun-committee-abbr-text {
           font-family: var(--font-cormorant, Georgia, serif);
@@ -431,7 +431,7 @@ export default function MunPage() {
           font-family: var(--font-outfit, sans-serif);
           font-size: 0.9rem;
           font-weight: 500;
-          color: #fff;
+          color: #27211D;
           margin-bottom: 0.25rem;
         }
         .mun-committee-topics {
@@ -451,7 +451,7 @@ export default function MunPage() {
         .mun-committee-seats {
           font-family: var(--font-outfit, sans-serif);
           font-size: 0.8rem;
-          color: rgba(255,255,255,0.25);
+          color: rgba(39,33,29,0.65);
           white-space: nowrap;
         }
 
@@ -501,7 +501,7 @@ export default function MunPage() {
           font-family: var(--font-outfit, sans-serif);
           font-size: 0.85rem;
           font-weight: 600;
-          color: #fff;
+          color: #27211D;
           margin-bottom: 0.55rem;
           letter-spacing: 0.03em;
         }
@@ -525,13 +525,13 @@ export default function MunPage() {
               0deg,
               transparent,
               transparent 79px,
-              rgba(236,229,214,0.04) 80px
+              rgba(39,33,29,0.04) 80px
             ),
             repeating-linear-gradient(
               90deg,
               transparent,
               transparent 79px,
-              rgba(236,229,214,0.04) 80px
+              rgba(39,33,29,0.04) 80px
             );
           pointer-events: none;
         }
@@ -547,7 +547,7 @@ export default function MunPage() {
           font-family: var(--font-cormorant, Georgia, serif);
           font-size: clamp(2.4rem, 5vw, 4rem);
           font-weight: 400;
-          color: #fff;
+          color: #27211D;
           line-height: 1.1;
           margin: 1.2rem 0 0;
         }
@@ -577,7 +577,7 @@ export default function MunPage() {
           padding: 0.85rem 2.2rem;
           min-height: 48px;
           background: var(--mun-gold);
-          color: #0F0A0B;
+          color: #FFFFFF;
           font-family: var(--font-outfit, sans-serif);
           font-size: 0.82rem;
           font-weight: 600;
@@ -588,9 +588,9 @@ export default function MunPage() {
           cursor: pointer;
         }
         .mun-instagram-btn:hover {
-          background: #ECE5D6;
+          background: #E9E2D4;
           transform: translateY(-2px);
-          box-shadow: 0 8px 28px rgba(236,229,214,0.35);
+          box-shadow: 0 8px 28px rgba(39,33,29,0.74);
         }
         .mun-instagram-btn:focus-visible {
           outline: 2px solid var(--mun-gold);
@@ -630,7 +630,17 @@ export default function MunPage() {
             justify-content: center;
           }
         }
-      `}</style>
+      
+        /* ── Ajustes hero sobre vídeo (tema claro) ── */
+        .mun-hero-eyebrow { color: #ECE5D6; }
+        .mun-cta-section .mun-hero-eyebrow { color: #A01028; }
+        .mun-hero-title { color: #ffffff; }
+        .mun-hero-title em { color: #ECE5D6; }
+        .mun-hero-title-accent { color: rgba(255,255,255,0.72); }
+        .mun-hero-desc { color: rgba(255,255,255,0.82); }
+        .mun-btn-secondary { border-color: rgba(255,255,255,0.5); color: #ffffff; background: rgba(28,4,8,0.28); }
+        .mun-btn-secondary:hover { border-color: #ECE5D6; color: #ECE5D6; background: rgba(236,229,214,0.14); }
+`}</style>
 
       {/* ── HERO ────────────────────────────────────────────── */}
       <section className="mun-hero">
@@ -727,15 +737,15 @@ export default function MunPage() {
         </div>
       </section>
 
-      {/* ── COMITÉS 2026 ────────────────────────────────────── */}
+      {/* ── COMITÉS 2027 ────────────────────────────────────── */}
       <section className="mun-committees-bg">
         <div className="mun-section-inner">
-          <div className="mun-section-label">Conferencia 2026</div>
+          <div className="mun-section-label">Conferencia 2027</div>
           <h2 className="mun-section-title">
             Comités del<br /><em>Torneo</em>
           </h2>
           <p className="mun-section-body" style={{ marginBottom: '2.5rem' }}>
-            SoPeD MUN 2026 opera bajo un sistema de doce comités que abarcan desde
+            SoPeD MUN 2027 opera bajo un sistema de doce comités que abarcan desde
             organismos clásicos de Naciones Unidas hasta comités de crisis de alta exigencia.
             Cada comité establece sus propios estándares de evaluación y complejidad diplomática.
           </p>

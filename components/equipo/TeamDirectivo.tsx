@@ -1,546 +1,286 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-import RevealOnScroll from '@/components/nosotros/RevealOnScroll'
 
-const teamMembers = [
+/**
+ * Directorio Institucional — SoPeD
+ *
+ * Retratos oficiales del Departamento de Comunicaciones. Cada fotografía
+ * se identifica por el nombre de referencia de su archivo; si una imagen
+ * no está disponible, la tarjeta muestra las iniciales como respaldo.
+ *
+ * Al pasar el cursor (o al enfocar con teclado) la foto se oscurece y
+ * muestra una frase breve y el correo institucional de la persona. En
+ * pantallas táctiles el mismo contenido aparece con un toque.
+ *
+ * Pendiente: Steven aún no tiene cargo confirmado; Zait, Alonzo, Steven y
+ * Sophie todavía no tienen correo asignado en la lista institucional.
+ */
+type Member = {
+  name: string
+  role: string
+  initials: string
+  image?: string
+  email?: string
+  phrase: string
+}
+
+const directoryMembers: Member[] = [
   {
-    name: 'Rodrigo Manuel Rodriguez',
-    role: 'Presidente Nacional',
-    initials: 'RR',
-    image: '/RODRIGO.JPEG',
-    bio: 'Especialista y mentor en debate, negociación y liderazgo, con más de cuatro años de experiencia. Especialista en Modelos de Naciones Unidas (MUN) y fundador de diversas organizaciones y clubes de debate en colegios y universidades.',
-    specialties: ['Liderazgo institucional', 'Negociación', 'Debate parlamentario', 'Dirección estratégica'],
-    trajectory: 'Fundador de múltiples organizaciones de debate. Ha liderado delegaciones en conferencias nacionales e internacionales, formando a más de 500 estudiantes en argumentación y diplomacia.',
-    social: [
-      { platform: 'LinkedIn', url: '#' },
-      { platform: 'Email', url: 'mailto:rodrigo@soped.pe' },
-    ],
-    gradient: 'linear-gradient(135deg, #A01028 0%, #1C0408 100%)',
-    accent: '#A01028',
+    name: 'Rodrigo Manuel Rodriguez Molleda',
+    role: 'Presidencia',
+    initials: 'RM',
+    image: '/img/team/rodrigo.webp',
+    email: 'presidencia@soped.pe',
+    phrase: 'Abrió el camino para que otros aprendieran a debatir.',
   },
   {
-    name: 'Lucero Beys Romero',
-    role: 'Directora Académica',
-    initials: 'LB',
-    image: '/LUCERO.png',
-    bio: 'Especialista en Derecho Internacional y ODS, representante en foros de Latinoamérica y el Caribe. Con experiencia en políticas públicas y diplomacia multilateral.',
-    specialties: ['Derecho Internacional', 'ODS', 'Política exterior', 'Diplomacia multilateral'],
-    trajectory: 'Representante peruana en foros internacionales de juventud y desarrollo sostenible. Ha trabajado con organismos multilaterales en la promoción de la agenda 2030.',
-    social: [
-      { platform: 'LinkedIn', url: '#' },
-      { platform: 'Email', url: 'mailto:lucero@soped.pe' },
-    ],
-    gradient: 'linear-gradient(135deg, #C80030 0%, #2A050E 100%)',
-    accent: '#C80030',
+    name: 'Miroslava Molleda Velasco',
+    role: 'Secretaría',
+    initials: 'MM',
+    image: '/img/team/miroslava.webp',
+    email: 'miroslavamolleda@soped.pe',
+    phrase: 'Ordena lo que pasa para que nada se pierda.',
   },
   {
-    name: 'Pedro Adrian Villalba',
-    role: 'Coordinador MUN',
-    initials: 'PV',
-    image: '/PEDRO.jpeg',
-    bio: 'Estudiante de Derecho con participación destacada en más de 10 conferencias jurídicas internacionales. Experto en procedimiento parlamentario y reglas de MUN.',
-    specialties: ['Derecho internacional', 'Procedimiento parlamentario', 'MUN avanzado', 'Argumentación jurídica'],
-    trajectory: 'Ha presidido comités en conferencias MUN a nivel nacional. Reconocido por su excelencia en la dirección de debates y formación de nuevos delegados.',
-    social: [
-      { platform: 'LinkedIn', url: '#' },
-      { platform: 'Email', url: 'mailto:pedro@soped.pe' },
-    ],
-    gradient: 'linear-gradient(135deg, #8B0E22 0%, #1C0408 100%)',
-    accent: '#8B0E22',
+    name: 'Zait Contreras Cereceda',
+    role: 'Dirección de Operaciones y Estrategia',
+    initials: 'ZC',
+    image: '/img/team/zait.webp',
+    phrase: 'Convierte los planes en semanas que sí se cumplen.',
   },
   {
-    name: 'Mateo Landaveri',
-    role: 'Coordinador Escolar',
-    initials: 'ML',
-    image: '/MATEO.jpeg',
-    bio: 'Educador con enfoque en el desarrollo del pensamiento crítico en adolescentes. Especialista en metodologías de enseñanza del debate en entornos escolares.',
-    specialties: ['Pedagogía crítica', 'Debate escolar', 'Desarrollo curricular', 'Pensamiento crítico'],
-    trajectory: 'Ha implementado programas de debate en más de 15 colegios a nivel nacional. Su metodología ha sido adoptada como referencia para la enseñanza de argumentación en secundaria.',
-    social: [
-      { platform: 'LinkedIn', url: '#' },
-      { platform: 'Email', url: 'mailto:mateo@soped.pe' },
-    ],
-    gradient: 'linear-gradient(135deg, #A01028 0%, #1A0A0D 100%)',
-    accent: '#A01028',
+    // Retrato pendiente: se muestran las iniciales hasta subir la foto.
+    name: 'Gabriel André Guzmán Salazar',
+    role: 'Dirección de Operaciones y Estrategia',
+    initials: 'GG',
+    email: 'gabrielguzman@soped.pe',
+    phrase: 'Piensa el evento completo antes de que empiece.',
   },
   {
-    name: 'Andre Mateo Nicolas Flores Alvarado',
-    role: 'Director de Operaciones',
-    initials: 'AF',
-    image: '/ANDRE.png',
-    bio: 'Estudiante de Medicina especialista en Modelos de Naciones Unidas. Ha participado en conferencias internacionales de liderazgo y gestión de equipos multidisciplinarios.',
-    specialties: ['Operaciones', 'Logística de eventos', 'Liderazgo de equipos', 'Gestión MUN'],
-    trajectory: 'Organizador principal de conferencias MUN con más de 300 participantes. Experto en planificación estratégica y gestión operativa de eventos académicos.',
-    social: [
-      { platform: 'LinkedIn', url: '#' },
-      { platform: 'Email', url: 'mailto:andre@soped.pe' },
-    ],
-    gradient: 'linear-gradient(135deg, #C80030 0%, #0D0204 100%)',
-    accent: '#C80030',
+    // Retrato pendiente: la tarjeta muestra las iniciales hasta que
+    // se suba la fotografía oficial.
+    name: 'Alonzo Ruben Arredondo Velasco',
+    role: 'Tesorería',
+    initials: 'AA',
+    phrase: 'Cuida los números para que las ideas no se detengan.',
+  },
+  {
+    // Retrato pendiente: se muestran las iniciales hasta subir la foto.
+    name: 'Rafaela Cuza Escobar',
+    role: 'Departamento de Comunicaciones',
+    initials: 'RC',
+    email: 'rafaela@soped.pe',
+    phrase: 'Traduce lo que hacemos a palabras que se entienden.',
+  },
+  {
+    // Retrato pendiente: se muestran las iniciales hasta subir la foto.
+    name: 'John Guillermo Pilares Aique',
+    role: 'Dirección de Relaciones Interinstitucionales',
+    initials: 'JP',
+    email: 'guillermopilares@soped.pe',
+    phrase: 'Construye puentes que terminan en alianzas.',
+  },
+  {
+    name: 'Nicole Alessandra Breibat Daza',
+    role: 'Dirección de Voluntariado',
+    initials: 'NB',
+    image: '/img/team/nicole.webp',
+    email: 'voluntariado@soped.pe',
+    phrase: 'Hace que ayudar se sienta como pertenecer.',
+  },
+  {
+    // Retrato pendiente: se muestran las iniciales hasta subir la foto.
+    name: 'Sophie Severich Rojas',
+    role: 'Dirección del Capítulo Amazónico de Sonrisas',
+    initials: 'SS',
+    phrase: 'Lleva el capítulo donde antes no había llegado.',
+  },
+  {
+    name: 'Harif Jocsan Quispe Arteaga',
+    role: 'Dirección de Parlamento',
+    initials: 'HQ',
+    image: '/img/team/jocsan.webp',
+    email: 'parlamento@soped.pe',
+    phrase: 'Prepara a quienes hablan en nombre de otros.',
+  },
+  {
+    name: 'Ariana Mariel Vega Tapia',
+    role: 'Debate Presidencial',
+    initials: 'AV',
+    image: '/img/team/ariana-mariel.webp',
+    email: 'arianavega@soped.pe',
+    phrase: 'Ensaya cada respuesta hasta que suena propia.',
+  },
+  {
+    name: 'Claudia Daniela Chile Vela',
+    role: 'Dirección General de SopeDebate',
+    initials: 'CV',
+    image: '/img/team/claudia.webp',
+    email: 'claudiachile@soped.pe',
+    phrase: 'Sostiene el día a día de la escuela de debate.',
+  },
+  {
+    name: 'Dulce Azucena Teves Perez',
+    role: 'Dirección de Parlamento',
+    initials: 'DP',
+    image: '/img/team/dulce.webp',
+    email: 'dulceteves@soped.pe',
+    phrase: 'Cree que escuchar también es argumentar.',
+  },
+  {
+    name: 'María Ángela Rado Céspedes',
+    role: 'Dirección de Parlamento',
+    initials: 'MR',
+    image: '/img/team/maria.webp',
+    email: 'mariarado@soped.pe',
+    phrase: 'Hace que cada práctica se sienta como una final.',
+  },
+  {
+    name: 'Jharrison Mendoza Fari',
+    role: '',
+    initials: 'JM',
+    image: '/img/team/jharrison.webp',
+    email: 'jharrisonmendoza@soped.pe',
+    phrase: 'Se sumó al equipo y ya es parte del engranaje.',
+  },
+  {
+    name: 'Steven Nelson Morales Quico',
+    role: '',
+    initials: 'SM',
+    image: '/img/team/steven.webp',
+    phrase: 'Aparece justo cuando hace falta una mano.',
   },
 ]
 
-function TeamMemberPhoto({
-  initials,
-  gradient,
-  accent,
-  image,
-}: {
-  initials: string
-  gradient: string
-  accent: string
-  image?: string | null
-}) {
-  const [hovered, setHovered] = useState(false)
+const teamStyles = `
+  .td-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem 2rem; margin-bottom: 2.75rem; }
+  .td-intro { font-family: var(--font-outfit); font-size: 0.98rem; line-height: 1.7; color: var(--pub-muted); max-width: 48ch; margin-top: 0.9rem; }
+  .td-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.1rem 1.4rem; }
+  .td-card { display: flex; flex-direction: column; min-width: 0; }
+  .td-photo { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--pub-surface-2); }
+  .td-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease; }
+  .td-card:hover .td-photo img, .td-card:focus-within .td-photo img, .td-card[data-open='true'] .td-photo img { transform: scale(1.035); filter: brightness(0.62); }
+  .td-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(39, 33, 29, 0.06); pointer-events: none; }
+  .td-photo--fallback { display: grid; place-items: center; }
+  .td-initials { font-family: var(--font-cormorant); font-size: 2.2rem; font-weight: 500; color: var(--pub-ink); letter-spacing: 0.04em; text-align: center; }
+  .td-initials::after { content: ""; display: block; width: 1.6rem; height: 2px; background: var(--pub-red); margin: 0.4rem auto 0; }
+  .td-veil {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 0.4rem;
+    padding: 1rem 1.05rem 1.05rem;
+    background: linear-gradient(180deg, rgba(18, 2, 6, 0) 32%, rgba(18, 2, 6, 0.58) 70%, rgba(18, 2, 6, 0.88) 100%);
+    opacity: 0; transition: opacity 0.32s ease;
+    color: #f7f1e6; text-align: left;
+  }
+  .td-card:hover .td-veil, .td-card:focus-within .td-veil, .td-card[data-open='true'] .td-veil { opacity: 1; }
+  .td-phrase { font-family: var(--font-cormorant); font-size: 1.02rem; line-height: 1.28; margin: 0; text-wrap: balance; }
+  .td-mail {
+    align-self: flex-start; max-width: 100%;
+    font-family: var(--font-outfit); font-size: 0.7rem; letter-spacing: 0.02em;
+    color: #f3c9d0; text-decoration: none;
+    border-bottom: 1px solid rgba(243, 201, 208, 0.45);
+    overflow-wrap: anywhere;
+  }
+  .td-mail:hover, .td-mail:focus-visible { color: #ffffff; border-bottom-color: #ffffff; }
+  .td-meta { padding-top: 0.9rem; margin-top: 0.95rem; border-top: 1px solid var(--pub-line); }
+  .td-name { font-family: var(--font-cormorant); font-size: 1.2rem; font-weight: 500; line-height: 1.18; color: var(--pub-ink); letter-spacing: -0.005em; }
+  .td-role { font-family: var(--font-outfit); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; line-height: 1.5; color: var(--pub-red); margin-top: 0.38rem; }
+  @media (max-width: 1060px) { .td-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 780px) {
+    .td-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+    .td-name { font-size: 1.12rem; }
+    .td-role { font-size: 0.6rem; letter-spacing: 0.09em; }
+    .td-phrase { font-size: 0.95rem; }
+    .td-mail { font-size: 0.66rem; }
+  }
+  @media (max-width: 380px) {
+    .td-grid { grid-template-columns: 1fr; }
+    .td-photo { aspect-ratio: 1 / 1.06; }
+  }
+`
+
+function TeamCard({ member }: { member: Member }) {
+  const [failed, setFailed] = useState(false)
+  const [open, setOpen] = useState(false)
+  const showInitials = !member.image || failed
+
+  // En pantallas táctiles no hay hover: el primer toque revela la frase y
+  // el correo, y el siguiente los oculta.
+  function handleToggle() {
+    if (typeof window === 'undefined') return
+    if (window.matchMedia('(hover: none)').matches) setOpen(value => !value)
+  }
 
   return (
-    <div
-      style={{
-        position: 'relative',
-        width: '100%',
-        aspectRatio: '4/5',
-        borderRadius: '12px',
-        overflow: 'hidden',
-        background: gradient,
-        boxShadow: hovered
-          ? `0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(236,229,214,0.12), 0 0 60px ${accent}22`
-          : '0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.04)',
-        transform: hovered ? 'scale(1.02) translateY(-4px)' : 'scale(1) translateY(0)',
-        transition: 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-        cursor: 'default',
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {image ? (
-        <img
-          src={image}
-          alt=""
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block',
-            transform: hovered ? 'scale(1.04)' : 'scale(1)',
-            transition: 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-          }}
-        />
-      ) : (
-        <>
-          <div
-            style={{
-              position: 'absolute',
-              top: '-20%',
-              right: '-20%',
-              width: '60%',
-              height: '60%',
-              background: `radial-gradient(circle, ${accent}44 0%, transparent 70%)`,
-              borderRadius: '50%',
-              pointerEvents: 'none',
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E")`,
-              opacity: hovered ? 0.6 : 1,
-              transition: 'opacity 0.5s ease',
-              pointerEvents: 'none',
-            }}
-          />
-          <div style={{ position: 'absolute', top: '1.5rem', left: '1.5rem', width: '32px', height: '2px', background: 'rgba(236,229,214,0.3)' }} />
-          <div style={{ position: 'absolute', top: '1.5rem', left: '1.5rem', width: '2px', height: '32px', background: 'rgba(236,229,214,0.3)' }} />
-          <div style={{ position: 'absolute', bottom: '1.5rem', right: '1.5rem', width: '32px', height: '2px', background: 'rgba(236,229,214,0.2)' }} />
-          <div style={{ position: 'absolute', bottom: '1.5rem', right: '1.5rem', width: '32px', height: '2px', background: 'rgba(236,229,214,0.2)' }} />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.5rem',
-            }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-cormorant)',
-                fontSize: 'clamp(4rem, 10vw, 7rem)',
-                fontWeight: 600,
-                color: 'rgba(236,229,214,0.5)',
-                letterSpacing: '0.08em',
-                lineHeight: 1,
-                transform: hovered ? 'scale(1.05)' : 'scale(1)',
-                transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
-                textShadow: '0 2px 20px rgba(0,0,0,0.3)',
-              }}
-            >
-              {initials}
-            </span>
-            <div
-              style={{
-                width: hovered ? '60px' : '40px',
-                height: '1px',
-                background: `linear-gradient(90deg, transparent, rgba(236,229,214,0.3), transparent)`,
-                transition: 'width 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-            />
-          </div>
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: '40%',
-              background: 'linear-gradient(to top, rgba(28,4,8,0.3) 0%, transparent 100%)',
-              pointerEvents: 'none',
-            }}
-          />
-        </>
-      )}
-    </div>
-  )
-}
-
-function TeamMemberInfo({
-  member,
-  index,
-}: {
-  member: (typeof teamMembers)[0]
-  index: number
-}) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-      <span
-        style={{
-          fontFamily: 'var(--font-outfit)',
-          fontSize: '0.6rem',
-          fontWeight: 600,
-          letterSpacing: '0.25em',
-          textTransform: 'uppercase',
-          color: member.accent,
-        }}
+    <article className="td-card" data-open={open ? 'true' : undefined}>
+      <div
+        className={`td-photo${showInitials ? ' td-photo--fallback' : ''}`}
+        role={showInitials ? 'img' : undefined}
+        aria-label={showInitials ? `Retrato pendiente de ${member.name}` : undefined}
+        onClick={handleToggle}
       >
-        {String(index + 1).padStart(2, '0')}
-      </span>
-      <div>
-        <h2
-          style={{
-            fontFamily: 'var(--font-cormorant)',
-            fontSize: 'clamp(2rem, 3.5vw, 3rem)',
-            fontWeight: 500,
-            color: '#fff',
-            lineHeight: 1.1,
-            letterSpacing: '-0.02em',
-            marginBottom: '0.75rem',
-          }}
-        >
-          {member.name}
-        </h2>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div style={{ width: '24px', height: '1px', background: member.accent }} />
-          <span
-            style={{
-              fontFamily: 'var(--font-outfit)',
-              fontSize: '0.75rem',
-              fontWeight: 500,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: 'rgba(236,229,214,0.7)',
-            }}
-          >
-            {member.role}
-          </span>
-        </div>
-      </div>
-      <p
-        style={{
-          fontFamily: 'var(--font-outfit)',
-          fontSize: '0.95rem',
-          color: 'rgba(255,255,255,0.5)',
-          lineHeight: 1.85,
-          maxWidth: '520px',
-        }}
-      >
-        {member.bio}
-      </p>
-      <div>
-        <span
-          style={{
-            fontFamily: 'var(--font-outfit)',
-            fontSize: '0.6rem',
-            fontWeight: 600,
-            letterSpacing: '0.15em',
-            textTransform: 'uppercase',
-            color: 'rgba(236,229,214,0.35)',
-            marginBottom: '0.75rem',
-            display: 'block',
-          }}
-        >
-          Especialidades
-        </span>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-          {member.specialties.map((s) => (
-            <span
-              key={s}
-              style={{
-                fontFamily: 'var(--font-outfit)',
-                fontSize: '0.72rem',
-                color: 'rgba(236,229,214,0.5)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                padding: '0.3rem 0.75rem',
-                letterSpacing: '0.04em',
-                borderRadius: '2px',
-                transition: 'all 0.25s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = `${member.accent}55`
-                e.currentTarget.style.color = 'rgba(236,229,214,0.8)'
-                e.currentTarget.style.background = `${member.accent}11`
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'
-                e.currentTarget.style.color = 'rgba(236,229,214,0.5)'
-                e.currentTarget.style.background = 'transparent'
-              }}
-            >
-              {s}
-            </span>
-          ))}
-        </div>
-      </div>
-      {member.trajectory && (
-        <div
-          style={{
-            padding: '1.25rem 1.5rem',
-            background: 'rgba(255,255,255,0.02)',
-            borderLeft: `2px solid ${member.accent}44`,
-            borderRadius: '2px',
-          }}
-        >
-          <p
-            style={{
-              fontFamily: 'var(--font-cormorant)',
-              fontSize: '0.95rem',
-              color: 'rgba(236,229,214,0.5)',
-              lineHeight: 1.7,
-              fontStyle: 'italic',
-            }}
-          >
-            "{member.trajectory}"
-          </p>
-        </div>
-      )}
-      {member.social && member.social.length > 0 && (
-        <div style={{ display: 'flex', gap: '1rem', marginTop: '0.25rem' }}>
-          {member.social.map((s) => (
+        {showInitials ? (
+          <span className="td-initials" aria-hidden="true">{member.initials}</span>
+        ) : (
+          <img
+            src={member.image}
+            alt={`Retrato de ${member.name}`}
+            width={800}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+          />
+        )}
+        <div className="td-veil">
+          <p className="td-phrase">{member.phrase}</p>
+          {member.email && (
             <a
-              key={s.platform}
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                fontFamily: 'var(--font-outfit)',
-                fontSize: '0.72rem',
-                color: 'rgba(236,229,214,0.3)',
-                textDecoration: 'none',
-                letterSpacing: '0.04em',
-                transition: 'color 0.25s ease',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                padding: '0.35rem 0.75rem',
-                border: '1px solid rgba(255,255,255,0.06)',
-                borderRadius: '2px',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'rgba(236,229,214,0.8)'
-                e.currentTarget.style.borderColor = `${member.accent}44`
-                e.currentTarget.style.background = `${member.accent}11`
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'rgba(236,229,214,0.3)'
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'
-                e.currentTarget.style.background = 'transparent'
-              }}
+              className="td-mail"
+              href={`mailto:${member.email}`}
+              onClick={event => event.stopPropagation()}
             >
-              {s.platform}
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17l10-10" />
-                <path d="M7 7h10v10" />
-              </svg>
+              {member.email}
             </a>
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
-
-function TeamSection({
-  member,
-  index,
-}: {
-  member: (typeof teamMembers)[0]
-  index: number
-}) {
-  const photoOnRight = index % 2 === 0
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768)
-    check()
-    window.addEventListener('resize', check)
-    return () => window.removeEventListener('resize', check)
-  }, [])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <section
-      ref={ref}
-      style={{
-        padding: isMobile ? '4rem 0' : '7rem 0',
-        position: 'relative',
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(50px)',
-        transition: 'opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-    >
-      <div
-        style={{
-          position: 'absolute',
-          top: photoOnRight ? '10%' : '60%',
-          left: photoOnRight ? '-8%' : 'auto',
-          right: photoOnRight ? 'auto' : '-8%',
-          width: '600px',
-          height: '600px',
-          background: `radial-gradient(circle, ${member.accent}12 0%, transparent 70%)`,
-          borderRadius: '50%',
-          pointerEvents: 'none',
-        }}
-      />
-      <div
-        style={{
-          maxWidth: '1280px',
-          margin: '0 auto',
-          padding: isMobile ? '0 1.25rem' : '0 3rem',
-          display: 'flex',
-          flexDirection: isMobile ? 'column' : 'row',
-          alignItems: isMobile ? 'stretch' : 'center',
-          gap: isMobile ? '2.5rem' : '6rem',
-        }}
-      >
-        <div
-          style={{
-            flex: isMobile ? 'none' : (photoOnRight ? '0 0 40%' : '0 0 42%'),
-            maxWidth: isMobile ? '100%' : (photoOnRight ? '40%' : '42%'),
-            order: isMobile ? 1 : (photoOnRight ? 2 : 1),
-          }}
-        >
-          <TeamMemberPhoto initials={member.initials} gradient={member.gradient} accent={member.accent} image={member.image} />
-        </div>
-        <div
-          style={{
-            flex: isMobile ? 'none' : (photoOnRight ? '0 0 calc(60% - 6rem)' : '0 0 calc(58% - 6rem)'),
-            maxWidth: isMobile ? '100%' : (photoOnRight ? 'calc(60% - 6rem)' : 'calc(58% - 6rem)'),
-            order: isMobile ? 2 : (photoOnRight ? 1 : 2),
-          }}
-        >
-          <TeamMemberInfo member={member} index={index} />
+          )}
         </div>
       </div>
-    </section>
+      <div className="td-meta">
+        <h3 className="td-name">{member.name}</h3>
+        {member.role && <p className="td-role">{member.role}</p>}
+      </div>
+    </article>
   )
 }
 
 export default function TeamDirectivo() {
   return (
-    <section style={{ position: 'relative', overflow: 'hidden' }}>
-      <RevealOnScroll direction="up">
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            marginBottom: '4rem',
-            maxWidth: '1280px',
-            margin: '0 auto 4rem',
-            padding: '0 3rem',
-            flexWrap: 'wrap',
-            gap: '1.5rem',
-          }}
-        >
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-              <span className="deco-line" />
-              <span
-                style={{
-                  fontFamily: 'var(--font-outfit)',
-                  fontSize: '0.65rem',
-                  fontWeight: 500,
-                  letterSpacing: '0.25em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(236,229,214,0.7)',
-                }}
-              >
-                Las personas detrás
-              </span>
-            </div>
-            <h2
-              style={{
-                fontFamily: 'var(--font-cormorant)',
-                fontSize: 'clamp(2.2rem, 4vw, 3.5rem)',
-                fontWeight: 400,
-                color: '#fff',
-                lineHeight: 1.1,
-              }}
-            >
-              Equipo directivo
-            </h2>
+    <>
+      <style jsx global>{teamStyles}</style>
+      <div className="td-head">
+        <div>
+          <div className="soped-eyebrow">
+            <span className="soped-eyebrow__line" aria-hidden="true" />
+            <span>Directorio Institucional — SoPeD</span>
           </div>
-          <Link href="/inscripcion" className="btn-secondary" style={{ padding: '0.6rem 1.5rem', fontSize: '0.78rem' }}>
-            Únete al equipo →
-          </Link>
+          <h2 className="soped-section__h2">Las personas detrás</h2>
+          <p className="td-intro">
+            Presidencia, secretaría, direcciones de área y equipos que
+            conducen la Sociedad Peruana de Debate.
+          </p>
         </div>
-      </RevealOnScroll>
+        <Link href="/inscripcion" className="soped-btn soped-btn--ghost">
+          Únete al equipo
+        </Link>
+      </div>
 
-      <div>
-        {teamMembers.map((member, i) => (
-          <div key={member.name}>
-            <TeamSection member={member} index={i} />
-            {i < teamMembers.length - 1 && (
-              <div
-                style={{
-                  maxWidth: 'calc(100% - 6rem)',
-                  margin: '0 auto',
-                  height: '1px',
-                  background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent)',
-                }}
-              />
-            )}
-          </div>
+      <div className="td-grid">
+        {directoryMembers.map((member) => (
+          <TeamCard key={member.name} member={member} />
         ))}
       </div>
-    </section>
+    </>
   )
 }

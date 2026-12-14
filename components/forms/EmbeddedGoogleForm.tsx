@@ -17,7 +17,7 @@ export default function EmbeddedGoogleForm({
   externalUrl,
   title,
   description,
-  tag = 'SOPEDMUN 2026',
+  tag = 'SOPEDMUN 2027',
   iframeTitle,
   iframeHeight = 1200,
   backHref = '/links',

@@ -1,0 +1,449 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { whatsappConsulta, type Programa } from '@/data/programas'
+import Reveal from './Reveal'
+
+const styles = `
+  .pd-hero { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .pd-photoWrap { overflow: hidden; border-radius: 16px; background: var(--pub-surface-2); }
+  .pd-hero__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; display: block; transition: transform 0.45s ease; }
+  @media (hover: hover) {
+    .pd-hero:hover .pd-hero__photo { transform: scale(1.03); }
+  }
+  .pd-ficha { margin-top: 1.75rem; border-top: 1px solid var(--pub-line); }
+  .pd-ficha__row { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--pub-line); align-items: baseline; }
+  .pd-ficha dt { font-family: var(--font-outfit); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pub-muted); }
+  .pd-ficha dd { font-family: var(--font-outfit); font-size: 0.95rem; line-height: 1.55; color: var(--pub-ink-2); margin: 0; }
+  .pd-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+  .pd-module { border-top: 1px solid var(--pub-line); }
+  .pd-module:last-child { border-bottom: 1px solid var(--pub-line); }
+  .pd-module__button { display: flex; align-items: baseline; gap: 1rem; width: 100%; text-align: left; background: none; border: none; padding: 1.25rem 0.25rem; cursor: pointer; font-family: inherit; }
+  .pd-module__button:focus-visible { outline: 2px solid var(--pub-red); outline-offset: 3px; border-radius: 4px; }
+  .pd-module__num { font-family: var(--font-cormorant); font-style: italic; font-size: 1.15rem; color: var(--pub-red); min-width: 2.2rem; }
+  .pd-module__head { flex: 1; }
+  .pd-module__name { font-family: var(--font-cormorant); font-size: 1.4rem; font-weight: 500; color: var(--pub-ink); line-height: 1.25; display: block; }
+  .pd-module__resumen { font-family: var(--font-outfit); font-size: 0.9rem; color: var(--pub-muted); display: block; margin-top: 0.2rem; }
+  .pd-chev { width: 9px; height: 9px; border-right: 2px solid var(--pub-red); border-bottom: 2px solid var(--pub-red); transform: rotate(45deg); flex-shrink: 0; align-self: center; transition: transform 0.28s ease; }
+  .pd-module__button[aria-expanded="true"] .pd-chev { transform: rotate(225deg); }
+  .pd-acc__panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.28s ease, opacity 0.28s ease; }
+  .pd-acc__panel[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+  .pd-acc__inner { overflow: hidden; }
+  .pd-module__body { padding: 0.25rem 0.5rem 1.5rem 3.45rem; max-width: 62ch; }
+  .pd-module__body ul { list-style: none; }
+  .pd-module__body li { font-family: var(--font-outfit); font-size: 0.95rem; line-height: 1.6; color: var(--pub-ink-2); padding: 0.3rem 0; }
+  .pd-dash { display: inline-block; width: 0.8rem; height: 2px; background: var(--pub-red); margin-right: 0.65rem; vertical-align: middle; }
+  .pd-module__actividad { font-family: var(--font-outfit); font-size: 0.92rem; line-height: 1.65; color: var(--pub-muted); margin-top: 0.9rem; }
+  .pd-module__actividad strong { color: var(--pub-ink); font-weight: 600; }
+  .pd-dev { display: grid; grid-template-columns: 0.85fr 1.6fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .pd-steps__row { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; padding: 1.4rem 0; border-top: 1px solid var(--pub-line); align-items: baseline; }
+  .pd-steps__num { font-family: var(--font-cormorant); font-size: 1.25rem; font-style: italic; color: var(--pub-red); }
+  .pd-steps__row h3 { font-family: var(--font-cormorant); font-size: 1.35rem; font-weight: 500; color: var(--pub-ink); margin-bottom: 0.3rem; }
+  .pd-steps__row p { font-family: var(--font-outfit); font-size: 0.95rem; line-height: 1.75; color: var(--pub-muted); max-width: 60ch; }
+  .pd-wa-btn { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .pd-textlink { font-family: var(--font-outfit); font-size: 0.95rem; font-weight: 600; color: var(--pub-red); text-decoration: none; }
+  .pd-textlink:hover { color: var(--pub-red-dark); text-decoration: underline; text-underline-offset: 4px; }
+  .pd-textlink:focus-visible { outline: 2px solid var(--pub-red); outline-offset: 3px; border-radius: 4px; }
+  .pd-temarioGrid { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .pd-closeMun { background: var(--pub-surface); border: 1px solid var(--pub-line); border-radius: 20px; padding: clamp(1.75rem, 4vw, 2.75rem); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+  .pd-closeMun__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.95rem; flex-shrink: 0; }
+  @media (max-width: 900px) {
+    .pd-temarioGrid { grid-template-columns: 1fr; gap: 1.75rem; }
+    .pd-closeMun { flex-direction: column; align-items: flex-start; }
+  }
+  .pd-sticky { display: none; }
+  @media (max-width: 900px) {
+    .pd-hero { grid-template-columns: 1fr; gap: 1.75rem; }
+    .pd-hero__photo { aspect-ratio: 16 / 10; object-position: center 30%; }
+    .pd-ficha__row { grid-template-columns: 8.5rem 1fr; }
+    .pd-module__body { padding-left: 0.25rem; }
+    .pd-dev { grid-template-columns: 1fr; gap: 1.75rem; }
+  }
+  @media (max-width: 768px) {
+    .pd-sticky {
+      display: flex; align-items: center; gap: 1rem;
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 9000;
+      background: #ffffff; border: 1px solid var(--pub-line); border-radius: 14px;
+      padding: 0.7rem 0.8rem 0.7rem 1.1rem;
+      transform: translateY(140%); transition: transform 0.3s ease;
+    }
+    .pd-sticky--visible { transform: translateY(0); }
+    .pd-sticky__text { font-family: var(--font-outfit); font-size: 0.85rem; font-weight: 600; color: var(--pub-ink); line-height: 1.35; flex: 1; }
+    .pd-sticky__btn { flex-shrink: 0; padding: 0.65rem 1.15rem; }
+  }
+  @media (max-width: 480px) {
+    .pd-sticky { flex-wrap: wrap; row-gap: 0.5rem; }
+    .pd-sticky__text { flex: 1 1 100%; }
+    .pd-sticky__btn { flex: 1 1 100%; justify-content: center; white-space: normal; text-align: center; }
+    .pd-actions .soped-btn, .pd-closeMun__actions .soped-btn { max-width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pd-chev, .pd-sticky, .pd-hero__photo, .pd-acc__panel { transition: none; }
+    .pd-hero:hover .pd-hero__photo { transform: none; }
+  }
+`
+
+export function WhatsAppIcon() {
+  return (
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <g transform="translate(4.6 4.6) scale(0.62)">
+        <path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+      </g>
+    </svg>
+  )
+}
+
+export default function ProgramaDetalle({ programa, disenoCompacto = false }: { programa: Programa; disenoCompacto?: boolean }) {
+  const heroCtaRef = useRef<HTMLDivElement>(null)
+  const [stickyVisible, setStickyVisible] = useState(false)
+  const [openModules, setOpenModules] = useState<number[]>([0])
+
+  const waLink = whatsappConsulta(programa)
+  const esAbierta = programa.estado === 'inscripcion-abierta'
+  const accionPrincipal = esAbierta ? 'Inscribirme' : 'Consultar por WhatsApp'
+  const hrefPrincipal = esAbierta ? `/inscripcion?program=${programa.id}` : waLink
+  const ariaPrincipal = esAbierta
+    ? `Inscribirme en ${programa.nombre}`
+    : `Consultar por WhatsApp sobre ${programa.nombre}`
+
+  useEffect(() => {
+    const heroEl = heroCtaRef.current
+    if (!heroEl) return
+    let heroOut = false
+    let formIn = false
+    let footerIn = false
+    let formFocus = false
+    const update = () => setStickyVisible(heroOut && !formIn && !footerIn && !formFocus)
+
+    const heroObs = new IntersectionObserver(
+      ([e]) => { heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; update() },
+      { threshold: 0 }
+    )
+    heroObs.observe(heroEl)
+
+    const formEl = document.getElementById('contacto')
+    let formObs: IntersectionObserver | undefined
+    if (formEl) {
+      formObs = new IntersectionObserver(
+        ([e]) => { formIn = e.isIntersecting; update() },
+        { threshold: 0.08 }
+      )
+      formObs.observe(formEl)
+    }
+
+    const footerEl = document.querySelector('footer')
+    let footerObs: IntersectionObserver | undefined
+    if (footerEl) {
+      footerObs = new IntersectionObserver(
+        ([e]) => { footerIn = e.isIntersecting; update() },
+        { threshold: 0 }
+      )
+      footerObs.observe(footerEl)
+    }
+
+    const onFocusIn = (e: FocusEvent) => {
+      if (formEl?.contains(e.target as Node)) { formFocus = true; update() }
+    }
+    const onFocusOut = () => { formFocus = false; update() }
+    document.addEventListener('focusin', onFocusIn)
+    document.addEventListener('focusout', onFocusOut)
+
+    return () => {
+      heroObs.disconnect()
+      formObs?.disconnect()
+      footerObs?.disconnect()
+      document.removeEventListener('focusin', onFocusIn)
+      document.removeEventListener('focusout', onFocusOut)
+    }
+  }, [])
+
+  const toggleModule = (i: number) => {
+    setOpenModules((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]))
+  }
+
+const temarioModulos = (
+          <div>
+            {programa.contenidos.map((mod, i) => {
+              const open = openModules.includes(i)
+              return (
+                <div key={mod.nombre} className="pd-module">
+                  <button
+                    type="button"
+                    className="pd-module__button"
+                    aria-expanded={open}
+                    aria-controls={`pd-panel-${programa.id}-${i}`}
+                    id={`pd-btn-${programa.id}-${i}`}
+                    onClick={() => toggleModule(i)}
+                  >
+                    <span className="pd-module__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="pd-module__head">
+                      <span className="pd-module__name">{mod.nombre}</span>
+                      <span className="pd-module__resumen">{mod.resumen}</span>
+                    </span>
+                    <span className="pd-chev" aria-hidden="true" />
+                  </button>
+                  <div
+                    id={`pd-panel-${programa.id}-${i}`}
+                    className="pd-acc__panel"
+                    data-open={open ? 'true' : 'false'}
+                    aria-hidden={!open}
+                    role="region"
+                    aria-labelledby={`pd-btn-${programa.id}-${i}`}
+                  >
+                    <div className="pd-acc__inner">
+                      <div className="pd-module__body">
+                        <ul>
+                          {mod.temas.map((t) => (
+                            <li key={t}><span className="pd-dash" aria-hidden="true" />{t}</li>
+                          ))}
+                        </ul>
+                        <p className="pd-module__actividad">
+                          <strong>Actividad:</strong> {mod.actividad}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+)
+
+  return (
+    <>
+      <style jsx global>{styles}</style>
+
+      {/* ═══ PRESENTACIÓN ═══ */}
+      <section style={{ padding: '2.5rem 0 0' }}>
+        <Reveal>
+          <div className="soped-container pd-hero" style={{ paddingTop: 0 }}>
+            <div>
+              <div className="soped-eyebrow">
+                <span className="soped-eyebrow__line" aria-hidden="true" />
+                <span>Formación SoPeD · {programa.area}</span>
+              </div>
+              <h1
+                style={{
+                  fontFamily: 'var(--font-cormorant)',
+                  fontSize: 'clamp(2.6rem, 5vw, 4.2rem)',
+                  fontWeight: 400,
+                  color: 'var(--pub-ink)',
+                  lineHeight: 1.08,
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                {programa.nombre}
+              </h1>
+              <p
+                style={{
+                  fontFamily: 'var(--font-outfit)',
+                  fontSize: '1.05rem',
+                  lineHeight: 1.75,
+                  color: 'var(--pub-muted)',
+                  marginTop: '1.1rem',
+                  maxWidth: '34rem',
+                }}
+              >
+                {programa.descripcionLarga}
+              </p>
+
+              <dl className="pd-ficha">
+                <div className="pd-ficha__row">
+                  <dt>Área formativa</dt>
+                  <dd>{programa.area}</dd>
+                </div>
+                <div className="pd-ficha__row">
+                  <dt>Dirigido a</dt>
+                  <dd>{programa.publico}</dd>
+                </div>
+                <div className="pd-ficha__row">
+                  <dt>Formato</dt>
+                  <dd>Taller de formación</dd>
+                </div>
+                <div className="pd-ficha__row">
+                  <dt>Próxima edición</dt>
+                  <dd>Por confirmar — consulta por WhatsApp para conocer fechas e inversión.</dd>
+                </div>
+              </dl>
+
+              <div className="pd-actions" ref={heroCtaRef}>
+                <a href={hrefPrincipal} className="soped-btn soped-btn--primary pd-wa-btn" target={esAbierta ? undefined : '_blank'} rel={esAbierta ? undefined : 'noopener noreferrer'} aria-label={ariaPrincipal}>
+                  {!esAbierta && <WhatsAppIcon />}
+                  {accionPrincipal}
+                </a>
+                <a href="#temario" className="soped-btn soped-btn--ghost">
+                  Ver temario
+                </a>
+              </div>
+              {!esAbierta && (
+                <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', marginTop: '0.9rem', maxWidth: '42ch' }}>
+                  Se abrirá WhatsApp con un mensaje listo sobre {programa.nombre}: revísalo y envíalo desde allí.
+                </p>
+              )}
+            </div>
+
+            <div className="pd-photoWrap">
+              <img
+                className="pd-hero__photo"
+                src={programa.imagen.src}
+                alt={programa.imagen.alt}
+                width={programa.imagen.width}
+                height={programa.imagen.height}
+                fetchPriority="high"
+              />
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ═══ CONTENIDOS ═══ */}
+      <section id="temario" className="soped-section" style={{ scrollMarginTop: '110px' }} aria-labelledby="temario-title">
+        <Reveal className="soped-container">
+          {disenoCompacto ? (
+            <div className="pd-temarioGrid">
+              <div>
+                <div className="soped-eyebrow">
+                  <span className="soped-eyebrow__line" aria-hidden="true" />
+                  <span>Contenidos del programa</span>
+                </div>
+                <h2 id="temario-title" className="soped-section__h2">
+                  Qué se trabaja
+                </h2>
+                <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '1rem', lineHeight: 1.8, color: 'var(--pub-muted)', marginTop: '1rem', maxWidth: '38ch' }}>
+                  {programa.comoSeTrabaja}
+                </p>
+              </div>
+              {temarioModulos}
+            </div>
+          ) : (
+            <>
+              <div className="soped-eyebrow">
+                <span className="soped-eyebrow__line" aria-hidden="true" />
+                <span>Contenidos del programa</span>
+              </div>
+              <h2 id="temario-title" className="soped-section__h2" style={{ marginBottom: '0.6rem' }}>
+                Qué se trabaja
+              </h2>
+              <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '1rem', lineHeight: 1.75, color: 'var(--pub-muted)', maxWidth: '60ch', marginBottom: '2rem' }}>
+                Cuatro módulos que avanzan desde los fundamentos hasta la práctica
+                evaluada. Toca cada módulo para ver sus contenidos y la actividad
+                con la que se trabaja.
+              </p>
+              {temarioModulos}
+            </>
+          )}
+        </Reveal>
+      </section>
+
+{!disenoCompacto && (
+      <section className="soped-section" style={{ paddingTop: 0, background: 'var(--pub-surface)' }} aria-labelledby="desarrollo-title">
+        <Reveal className="soped-container pd-dev">
+          <div>
+            <div className="soped-eyebrow">
+              <span className="soped-eyebrow__line" aria-hidden="true" />
+              <span>Desarrollo de la formación</span>
+            </div>
+            <h2 id="desarrollo-title" className="soped-section__h2">
+              Cómo se trabaja
+            </h2>
+            <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '1rem', lineHeight: 1.8, color: 'var(--pub-muted)', marginTop: '1.1rem', maxWidth: '40ch' }}>
+              {programa.desarrollo.parrafo}
+            </p>
+          </div>
+          <div>
+            {programa.desarrollo.pasos.map((paso, i) => (
+              <div key={paso.titulo} className="pd-steps__row" style={{ borderTop: i === 0 ? 'none' : undefined, paddingTop: i === 0 ? 0 : undefined }}>
+                <span className="pd-steps__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{paso.titulo}</h3>
+                  <p>{paso.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+            )}
+
+{/* ═══ CONTACTO / PRÓXIMA EDICIÓN ═══ */}
+      <section id="contacto" className="soped-section" style={{ paddingTop: disenoCompacto ? '1rem' : '3.5rem', scrollMarginTop: '110px' }} aria-labelledby="contacto-title">
+        <div className="soped-container">
+          {disenoCompacto ? (
+            <Reveal>
+              <div className="pd-closeMun">
+                <div style={{ maxWidth: '34rem' }}>
+                  <div className="soped-eyebrow">
+                    <span className="soped-eyebrow__line" aria-hidden="true" />
+                    <span>Próxima edición e inversión</span>
+                  </div>
+                  <h2 id="contacto-title" className="soped-section__h2">
+                    Conoce la próxima edición
+                  </h2>
+                  <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '1rem', lineHeight: 1.75, color: 'var(--pub-muted)', marginTop: '0.8rem' }}>
+                    Consulta las fechas, los horarios y la inversión de {programa.nombre}.
+                  </p>
+                </div>
+                <div className="pd-closeMun__actions">
+                  <a href={waLink} className="soped-btn soped-btn--primary pd-wa-btn" target="_blank" rel="noopener noreferrer" aria-label={`Consultar por WhatsApp sobre ${programa.nombre}`}>
+                    <WhatsAppIcon />
+                    Consultar por WhatsApp
+                  </a>
+                  <Link href="/programas/" className="pd-textlink">
+                    Ver otros programas
+                  </Link>
+                  <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', maxWidth: '30ch' }}>
+                    Se abrirá WhatsApp con tu consulta preparada.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          ) : (
+            <Reveal>
+              <div className="soped-eyebrow">
+                <span className="soped-eyebrow__line" aria-hidden="true" />
+                <span>Próxima edición e inversión</span>
+              </div>
+              <h2 id="contacto-title" className="soped-section__h2">
+                Conoce la próxima edición
+              </h2>
+              <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '1rem', lineHeight: 1.75, color: 'var(--pub-muted)', maxWidth: '52ch', marginTop: '0.9rem' }}>
+                Consulta las fechas, los horarios y la inversión de {programa.nombre}.
+              </p>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.4rem', flexWrap: 'wrap', marginTop: '1.6rem' }}>
+                <a href={waLink} className="soped-btn soped-btn--primary pd-wa-btn" target="_blank" rel="noopener noreferrer" aria-label={`Consultar por WhatsApp sobre ${programa.nombre}`}>
+                  <WhatsAppIcon />
+                  Consultar por WhatsApp
+                </a>
+                <Link href="/programas/" className="pd-textlink">
+                  Ver otros programas
+                </Link>
+              </div>
+              <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', marginTop: '1rem', maxWidth: '46ch' }}>
+                Se abrirá WhatsApp con tu consulta preparada.
+              </p>
+            </Reveal>
+          )}
+        </div>
+      </section>
+
+{/* ═══ Barra móvil de acción ═══ */}
+      <div className={`pd-sticky${stickyVisible ? ' pd-sticky--visible' : ''}`} aria-hidden={!stickyVisible}>
+        <span className="pd-sticky__text">{programa.nombre}<br />Próxima edición por confirmar</span>
+        <a
+          href={hrefPrincipal}
+          className="soped-btn soped-btn--primary pd-sticky__btn pd-wa-btn"
+          target={esAbierta ? undefined : '_blank'}
+          rel={esAbierta ? undefined : 'noopener noreferrer'}
+          tabIndex={stickyVisible ? 0 : -1}
+          aria-label={ariaPrincipal}
+        >
+          {!esAbierta && <WhatsAppIcon />}
+          {accionPrincipal}
+        </a>
+      </div>
+    </>
+  )
+}

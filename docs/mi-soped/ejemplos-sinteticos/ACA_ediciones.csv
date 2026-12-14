@@ -1,0 +1,3 @@
+edicion_id,programa_id,nombre,fecha_inicio,fecha_fin,estado
+EDI-001,PRG-001,Edición piloto (sintética),2027-02-01,2027-03-15,activa
+EDI-002,PRG-003,Edición piloto de Oratoria (sintética),2027-02-01,2027-03-15,activa

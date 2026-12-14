@@ -2,22 +2,22 @@ import type { Metadata } from 'next'
 import './links.css'
 
 export const metadata: Metadata = {
-  title: 'SOPEDMUN 2026',
+  title: 'SOPEDMUN 2027',
   description:
-    'Accesos oficiales de SOPEDMUN 2026 — Inscripciones, postulaciones, información de comités y más. Sociedad Peruana de Debate.',
+    'Accesos oficiales de SOPEDMUN 2027 — Inscripciones, postulaciones, información de comités y más. Sociedad Peruana de Debate.',
 }
 
 /* ── Link data ────────────────────────────────────────────── */
 
 const LINKS = [
   {
-    title: 'SOPEDMUN 2026',
+    title: 'SOPEDMUN 2027',
     desc: 'Comités · Guías de estudio · Información del evento',
     href: '/mun',
     icon: 'globe',
   },
   {
-    title: 'Inscripción de Delegados SoPeDMUN 2026',
+    title: 'Inscripción de Delegados SoPeDMUN 2027',
     desc: 'Formulario oficial de postulación de delegados',
     href: '/inscripcion?program=mun',
     icon: 'pen',
@@ -44,7 +44,7 @@ const LINKS = [
   },
   {
     title: 'QUIERO SER EMBAJADOR',
-    desc: 'Programa de Embajadores SOPEDMUN 2026',
+    desc: 'Programa de Embajadores SOPEDMUN 2027',
     href: '/links/embajadores',
     icon: 'ambassador',
     featured: true,
@@ -164,41 +164,53 @@ export default function LinksPage() {
         />
         <span className="links-org">Sociedad Peruana de Debate</span>
         <div className="links-divider" aria-hidden="true" />
-        <h1 className="links-title">SOPEDMUN 2026</h1>
+        <h1 className="links-title">SOPEDMUN 2027</h1>
         <p className="links-desc">
-          Accesos oficiales de la Conferencia Modelo de Naciones Unidas 2026.
+          Accesos oficiales de la Conferencia Modelo de Naciones Unidas 2027.
         </p>
       </header>
 
       {/* ── LINK CARDS ─────────────────────────────────── */}
       <nav className="links-list" aria-label="Accesos principales">
-        {LINKS.map((link, i) => (
-          <a
-            key={link.title}
-            href={link.href}
-            className={`links-card${link.featured ? ' links-card--featured' : ''}${link.badge ? ' links-card--badge' : ''}`}
-            style={{ animationDelay: `${0.1 + i * 0.07}s` }}
-            aria-label={link.title}
-          >
-            {link.badge && (
-              <span className="links-card-ribbon" aria-label={link.badge}>
-                {link.badge}
+        {LINKS.map((link, i) => {
+          const cardClass = `links-card${link.featured ? ' links-card--featured' : ''}${link.badge ? ' links-card--badge' : ''}`
+          const cardStyle = { animationDelay: `${0.1 + i * 0.07}s` }
+          const cardInner = (
+            <>
+              {link.badge && (
+                <span className="links-card-ribbon" aria-label={link.badge}>
+                  {link.badge}
+                </span>
+              )}
+              <span className="links-card-icon" aria-hidden="true">
+                <LinkIcon type={link.icon} />
               </span>
-            )}
-            <span className="links-card-icon" aria-hidden="true">
-              <LinkIcon type={link.icon} />
-            </span>
-            <span className="links-card-body">
-              <span className="links-card-title">{link.title}</span>
-              <span className="links-card-desc">{link.desc}</span>
-            </span>
-            <span className="links-card-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </span>
-          </a>
-        ))}
+              <span className="links-card-body">
+                <span className="links-card-title">{link.title}</span>
+                <span className="links-card-desc">{link.desc}</span>
+              </span>
+              {link.href && link.href !== '#' && (
+                <span className="links-card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </span>
+              )}
+            </>
+          )
+          if (!link.href || link.href === '#') {
+            return (
+              <span key={link.title} className={cardClass} style={cardStyle} aria-disabled="true">
+                {cardInner}
+              </span>
+            )
+          }
+          return (
+            <a key={link.title} href={link.href} className={cardClass} style={cardStyle} aria-label={link.title}>
+              {cardInner}
+            </a>
+          )
+        })}
       </nav>
 
       {/* ── SOCIAL ICONS ───────────────────────────────── */}
@@ -229,7 +241,7 @@ export default function LinksPage() {
       {/* ── FOOTER ─────────────────────────────────────── */}
       <footer className="links-footer">
         <div className="links-footer-name">Sociedad Peruana de Debate</div>
-        <div className="links-footer-sub">SOPEDMUN 2026 · Cusco, Perú</div>
+        <div className="links-footer-sub">SOPEDMUN 2027 · Cusco, Perú</div>
       </footer>
     </div>
   )

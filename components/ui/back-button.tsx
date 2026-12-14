@@ -49,15 +49,15 @@ const bbStyles = `
   min-height: 44px;
   padding: 0.5rem 1rem;
   font-family: var(--font-outfit), system-ui, sans-serif;
-  font-size: 0.66rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(236, 229, 214, 0.62);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: rgba(39, 33, 29, 0.72);
   text-decoration: none;
   white-space: nowrap;
-  background: rgba(236, 229, 214, 0.035);
-  border: 1px solid rgba(236, 229, 214, 0.16);
+  background: #FFFFFF;
+  border: 1px solid rgba(39, 33, 29, 0.18);
   border-radius: 2px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -71,10 +71,10 @@ const bbStyles = `
     transform 0.15s ease;
 }
 .bb:hover {
-  color: rgba(236, 229, 214, 0.92);
-  background: rgba(236, 229, 214, 0.07);
-  border-color: rgba(236, 229, 214, 0.32);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  color: #27211D;
+  background: var(--pub-surface);
+  border-color: rgba(160, 16, 40, 0.4);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 .bb:active {
@@ -82,7 +82,7 @@ const bbStyles = `
   transition-duration: 0.05s;
 }
 .bb:focus-visible {
-  outline: 2px solid rgba(236, 229, 214, 0.55);
+  outline: 2px solid #A01028;
   outline-offset: 3px;
 }
 .bb:disabled {
@@ -96,7 +96,7 @@ const bbStyles = `
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: rgba(236, 229, 214, 0.5);
+  color: rgba(39, 33, 29, 0.55);
   transition: color 0.2s ease;
 }
 .bb-icon svg {
@@ -106,7 +106,7 @@ const bbStyles = `
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .bb:hover .bb-icon {
-  color: rgba(236, 229, 214, 0.9);
+  color: #A01028;
 }
 .bb:hover .bb-icon svg {
   transform: translateX(-2px);

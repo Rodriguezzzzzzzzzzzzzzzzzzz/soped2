@@ -1,0 +1,11 @@
+persona_id,nombre_completo,correo_institucional,correo_personal,telefono,estado,fecha_alta,notas,condicion_estudio,institucion_origen
+PER-001,Persona de Prueba Admin,admin.prueba@ejemplo.com,,,activa,2027-01-05,Cuenta sintética de piloto,,
+PER-002,Persona de Prueba Directora,,directora.prueba@ejemplo.com,,activa,2027-01-05,Cuenta sintética de piloto,universitario,
+PER-003,Persona de Prueba Docente,docente.prueba@ejemplo.com,,,activa,2027-01-05,Cuenta sintética de piloto,universitario,
+PER-004,Persona de Prueba Alumna,,alumna.prueba@ejemplo.com,,activa,2027-01-06,Cuenta sintética de piloto,escolar,Institución Educativa de Prueba (sintética)
+PER-005,Persona de Prueba Miembro,,miembro.prueba@ejemplo.com,,activa,2027-01-06,Sin matrícula: caso piloto,universitario,
+PER-006,Persona de Prueba Staff,,staff.prueba@ejemplo.com,,activa,2027-01-06,Cuenta sintética de piloto,universitario,
+PER-007,Persona de Prueba Directora Ajeno,,otra.directora@ejemplo.com,,activa,2027-01-06,Directora de otro proyecto,profesional,
+PER-008,Persona de Prueba Egresada,,egresada.prueba@ejemplo.com,,activa,2026-09-01,Curso completado en piloto previo,universitario,
+PER-009,Persona de Prueba Vencida,,vencida.prueba@ejemplo.com,,activa,2026-09-01,Afiliación vencida con matrícula vigente,escolar,Institución Educativa de Prueba (sintética)
+PER-010,Persona de Prueba Multivínculo,,multivinculo.prueba@ejemplo.com,,activa,2027-01-06,"Ejemplo obligatorio: afiliada, alumna y docente en grupos distintos",escolar,Institución Educativa de Prueba (sintética)

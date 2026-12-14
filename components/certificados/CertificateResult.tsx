@@ -18,7 +18,7 @@ export default function CertificateResult({ certificate }: Props) {
 
   return (
     <div
-      className="glass"
+      className="glass glass--light"
       style={{
         maxWidth: 600,
         margin: '0 auto',
@@ -45,11 +45,11 @@ export default function CertificateResult({ certificate }: Props) {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
             <span className="deco-line" />
-            <span style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.6rem', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(236,229,214,0.7)' }}>
+            <span style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.6rem', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#A01028' }}>
               Certificado verificado
             </span>
           </div>
-          <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.6rem', fontWeight: 500, color: '#fff', lineHeight: 1.2, margin: 0 }}>
+          <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.6rem', fontWeight: 500, color: '#27211D', lineHeight: 1.2, margin: 0 }}>
             {fullName}
           </h2>
         </div>
@@ -60,8 +60,8 @@ export default function CertificateResult({ certificate }: Props) {
             fontWeight: 600,
             letterSpacing: '0.15em',
             textTransform: 'uppercase',
-            color: '#ECE5D6',
-            border: '1px solid rgba(236,229,214,0.4)',
+            color: '#A01028',
+            border: '1px solid rgba(160,16,40,0.4)',
             padding: '0.3rem 0.75rem',
             flexShrink: 0,
           }}
@@ -82,7 +82,7 @@ export default function CertificateResult({ certificate }: Props) {
       <div
         style={{
           height: 1,
-          background: 'linear-gradient(90deg, transparent, rgba(236,229,214,0.2), transparent)',
+          background: 'linear-gradient(90deg, transparent, rgba(39,33,29,0.18), transparent)',
           marginTop: '1.5rem',
           marginBottom: '1rem',
         }}
@@ -93,7 +93,7 @@ export default function CertificateResult({ certificate }: Props) {
         style={{
           fontFamily: 'var(--font-outfit)',
           fontSize: '0.7rem',
-          color: 'rgba(255,255,255,0.25)',
+          color: 'rgba(39,33,29,0.55)',
           textAlign: 'center',
           letterSpacing: '0.05em',
           margin: 0,
@@ -116,7 +116,7 @@ function Row({ label, value, mono }: { label: string; value: string; mono?: bool
           fontWeight: 500,
           letterSpacing: '0.08em',
           textTransform: 'uppercase',
-          color: 'rgba(255,255,255,0.35)',
+          color: 'rgba(39,33,29,0.62)',
           flexShrink: 0,
         }}
       >
@@ -127,7 +127,7 @@ function Row({ label, value, mono }: { label: string; value: string; mono?: bool
           fontFamily: mono ? 'ui-monospace, SFMono-Regular, Menlo, monospace' : 'var(--font-outfit)',
           fontSize: mono ? '0.78rem' : '0.95rem',
           fontWeight: mono ? 400 : 400,
-          color: '#fff',
+          color: '#27211D',
           textAlign: 'right',
           wordBreak: 'break-all',
           letterSpacing: mono ? '0.04em' : 'normal',

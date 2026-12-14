@@ -33,6 +33,7 @@ export default function DebateEscolarPage() {
 
   return (
     <>
+      <noscript><style>{'.reveal{opacity:1!important;transform:none!important}.hero-content,.stat-item{opacity:1!important;animation:none!important}'}</style></noscript>
 
       <nav className="nav">
         <a href="/" className="nav-logo">SoPeD <span>Debate</span></a>
@@ -40,7 +41,6 @@ export default function DebateEscolarPage() {
           <li><a href="/">Inicio</a></li>
           <li><a href="/mun">MUN</a></li>
           <li><a href="/debate-escolar">SoPeDebate</a></li>
-          <li><a href="/comunidad">Comunidad</a></li>
         </ul>
         <a href="inscripcion" className="nav-cta">Inscribirse</a>
       </nav>
@@ -319,8 +319,8 @@ export default function DebateEscolarPage() {
             antes de la fecha límite de convocatoria oficial.
           </p>
           <div className="hero-actions">
-            <a href="#" className="btn-primary">Postular al Concurso</a>
-            <a href="#" className="btn-secondary">Descargar Reglamento</a>
+            <a href="/inscripcion" className="btn-primary">Postular al Concurso</a>
+            <a href="https://wa.me/51926553131?text=Hola%2C%20quiero%20consultar%20el%20reglamento%20de%20SoPeDebate." target="_blank" rel="noopener noreferrer" className="btn-secondary">Consultar el reglamento</a>
           </div>
         </div>
       </section>

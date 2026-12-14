@@ -41,7 +41,7 @@
   position: relative;
   margin-bottom: 2.5rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(39,33,29,0.12);
 }
 
 .lf-fhead__tag {
@@ -50,7 +50,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(236, 229, 214, 0.55);
+  color: #A01028;
   margin-bottom: 0.75rem;
 }
 
@@ -58,7 +58,7 @@
   font-family: var(--font-cormorant);
   font-size: clamp(2rem, 3.5vw, 3.2rem);
   font-weight: 300;
-  color: var(--text-primary);
+  color: #27211D;
   line-height: 1.1;
   margin-bottom: 0.75rem;
 }
@@ -66,7 +66,7 @@
 .lf-fhead__sub {
   font-family: var(--font-outfit);
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.28);
+  color: rgba(39,33,29,0.68);
   line-height: 1.8;
   max-width: 580px;
 }
@@ -83,8 +83,8 @@
   border: 1px solid rgba(160, 16, 40, 0.12);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--bg-elevated);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  background: #FFFFFF;
+  box-shadow: none;
 }
 
 .lf-form-embed iframe {
@@ -103,10 +103,8 @@
   max-width: 560px;
   text-align: center;
   padding: 2.5rem 2rem;
-  background:
-    linear-gradient(160deg, rgba(160, 16, 40, 0.12) 0%, transparent 55%),
-    var(--surface-0);
-  border: 1px solid rgba(236, 229, 214, 0.1);
+  background: #FAF8F4;
+  border: 1px solid rgba(39,33,29,0.12);
   border-radius: 12px;
   opacity: 0;
   animation: lfCardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
@@ -120,8 +118,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(236, 229, 214, 0.78);
-  background: linear-gradient(135deg, rgba(200, 0, 48, 0.16), rgba(160, 16, 40, 0.08));
+  color: #A01028;
+  background: rgba(160,16,40,0.08);
   border: 1px solid rgba(200, 0, 48, 0.3);
 }
 
@@ -129,7 +127,7 @@
   font-family: var(--font-cormorant);
   font-size: 1.4rem;
   font-weight: 400;
-  color: rgba(236, 229, 214, 0.92);
+  color: #27211D;
   letter-spacing: -0.01em;
   line-height: 1.2;
   margin-bottom: 0.6rem;
@@ -138,7 +136,7 @@
 .lf-form-help__text {
   font-family: var(--font-outfit);
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(39,33,29,0.68);
   line-height: 1.8;
   max-width: 420px;
   margin: 0 auto 1.75rem;
@@ -158,11 +156,11 @@
   text-transform: uppercase;
   color: #fff;
   text-decoration: none;
-  background: linear-gradient(135deg, #A01028 0%, #C80030 100%);
-  border: 1px solid rgba(236, 229, 214, 0.14);
-  border-radius: 6px;
+  background: #A01028;
+  border: 1px solid #A01028;
+  border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(200, 0, 48, 0.28);
+  box-shadow: none;
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s ease;
@@ -173,8 +171,7 @@
 }
 
 .lf-form-help__btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 38px rgba(200, 0, 48, 0.38);
+  background: #7E0C20;
 }
 
 .lf-form-help__btn:hover svg {
@@ -187,7 +184,7 @@
 }
 
 .lf-form-help__btn:focus-visible {
-  outline: 2px solid rgba(236, 229, 214, 0.6);
+  outline: 2px solid #A01028;
   outline-offset: 3px;
 }
 
@@ -196,7 +193,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(39,33,29,0.7);
   margin-top: 1.25rem;
 }
 

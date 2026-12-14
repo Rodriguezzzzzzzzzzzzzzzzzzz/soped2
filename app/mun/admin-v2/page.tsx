@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 
 type Application = {
@@ -27,6 +28,8 @@ const statusColor = (status: string) => {
 }
 
 export default function AdminV2() {
+  const router = useRouter()
+  const [authorized, setAuthorized] = useState(false)
   const COMMITTEE_CAPACITY: Record<string, number> = {
     UNSC: 15,
     ECOSOC: 20,
@@ -60,10 +63,42 @@ export default function AdminV2() {
   }
 
   useEffect(() => {
-    fetchData()
+    const init = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+
+      if (!user) {
+        router.push('/login')
+        return
+      }
+
+      // 🔐 ROLE CHECK (ADMIN ONLY)
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', user.id)
+        .single()
+
+      if (profileError) {
+        console.error(profileError)
+        router.push('/login')
+        return
+      }
+
+      // Only allow admin or chair (future expansion)
+      if (profile?.role !== 'admin') {
+        router.push('/login')
+        return
+      }
+
+      setAuthorized(true)
+      fetchData()
+    }
+
+    init()
   }, [])
 
   const updateStatus = async (id: string, status: string) => {
+    if (!authorized) return
     const { error } = await supabase
       .from('mun_applications')
       .update({ status })
@@ -78,6 +113,7 @@ export default function AdminV2() {
   }
 
   const autoApprove = async (app: any) => {
+    if (!authorized) return
     const committee = suggestCommittee(app)
     const country = suggestCountry()
 

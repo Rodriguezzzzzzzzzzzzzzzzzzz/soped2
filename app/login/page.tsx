@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth } from '@/lib/firebase'
 import { AuthService } from '@/lib/auth'
@@ -11,9 +12,10 @@ import type { AuthMode, PasswordStrength } from '@/lib/auth/types'
 const INPUT_STYLE: React.CSSProperties = {
   width: '100%',
   padding: '0.75rem 1rem',
-  background: '#FEFCEF',
-  border: '1px solid rgba(160,16,40,0.12)',
-  color: '#2C1810',
+  background: '#FFFFFF',
+  border: '1px solid rgba(39,33,29,0.18)',
+  borderRadius: 10,
+  color: '#27211D',
   fontFamily: 'var(--font-outfit)',
   fontSize: '0.88rem',
   outline: 'none',
@@ -76,7 +78,7 @@ function PasswordRequirements({ checks }: { checks: PasswordStrength['checks'] }
           style={{
             fontFamily: 'var(--font-outfit)',
             fontSize: '0.6rem',
-            color: checks[key] ? 'rgba(56,142,60,0.7)' : 'rgba(44,24,16,0.3)',
+            color: checks[key] ? 'rgba(56,142,60,0.7)' : 'rgba(39,33,29,0.75)',
             transition: 'color 0.3s ease',
             display: 'flex',
             alignItems: 'center',
@@ -126,12 +128,11 @@ export default function LoginPage() {
         setEmailError(validateEmail(value).message || '')
         return
       }
-      if (mode === 'register') {
-        const { isDuplicate } = await AuthService.checkDuplicateEmail(value)
-        setEmailError(isDuplicate ? 'Este correo ya está registrado.' : '')
-      }
+      // Sin verificación de existencia del correo (anti-enumeración):
+      // la duplicidad se resuelve recién al registrar, con mensaje genérico.
+      setEmailError('')
     }, 400)
-  }, [mode])
+  }, [])
 
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
@@ -238,139 +239,79 @@ export default function LoginPage() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        background: 'transparent',
-      }}
-    >
+    <div className="auth-shell" style={{ minHeight: '100vh', display: 'flex', background: '#FFFFFF' }}>
+      <style jsx>{`
+        .auth-brand { flex: 0 0 42%; display: flex; flex-direction: column; justify-content: center; padding: 4rem 3rem; background: var(--pub-surface); }
+        @media (max-width: 900px) {
+          .auth-shell { flex-direction: column; }
+          .auth-form { order: -1; flex: none !important; padding: 1.75rem 1.25rem !important; }
+          .auth-brand { flex: none !important; padding: 1.5rem !important; }
+          .auth-brand img { width: 52px !important; height: 52px !important; margin-bottom: 0.7rem !important; }
+          .auth-brand h1 { font-size: 1.45rem !important; margin-bottom: 0.5rem !important; }
+          .auth-brand > div > div { display: none; }
+                    .auth-brand p:first-of-type { display: none; }
+        }
+        @media (max-width: 480px) {
+          .auth-form > div > div { padding: 1.5rem 1.25rem !important; }
+        }
+      `}</style>
       {/* ─── Brand panel ─── */}
-      <div
-        style={{
-          flex: '0 0 42%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          padding: '4rem 3rem',
-          position: 'relative',
-          overflow: 'hidden',
-          background:
-            'linear-gradient(160deg, #A01028 0%, #B01030 15%, #F0E7D5 45%, #FEFCEF 80%, #FEFCEF 100%)',
-        }}
-      >
-        <div
-          style={{
-            position: 'absolute',
-            top: '-20%',
-            right: '-5%',
-            width: '600px',
-            height: '600px',
-            background: 'radial-gradient(circle, rgba(160,16,40,0.30) 0%, transparent 65%)',
-            borderRadius: '50%',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '-10%',
-            left: '-5%',
-            width: '500px',
-            height: '500px',
-            background: 'radial-gradient(circle, rgba(160,16,40,0.18) 0%, transparent 65%)',
-            borderRadius: '50%',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            top: '0',
-            left: '20%',
-            width: '400px',
-            height: '300px',
-            background: 'radial-gradient(circle, rgba(240,231,213,0.25) 0%, transparent 70%)',
-            borderRadius: '50%',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            left: '-40px',
-            bottom: '5%',
-            fontFamily: 'var(--font-cormorant)',
-            fontSize: 'clamp(200px, 20vw, 320px)',
-            fontWeight: 700,
-            color: 'rgba(160,16,40,0.09)',
-            lineHeight: 1,
-            userSelect: 'none',
-            pointerEvents: 'none',
-          }}
-        >
-          D
-        </div>
-        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', maxWidth: 380 }}>
+      <div className="auth-brand">
+        <div style={{ maxWidth: 380 }}>
           <img
-            src="/soped.svg"
-            alt="SoPeD"
-            style={{
-              width: 100,
-              height: 100,
-              objectFit: 'contain',
-              display: 'block',
-              margin: '0 auto 1.5rem',
-            }}
+            src="/soped-dark.png"
+            alt=""
+            width={84}
+            height={84}
+            style={{ objectFit: 'contain', display: 'block', marginBottom: '1.4rem' }}
           />
           <h1
             style={{
               fontFamily: 'var(--font-cormorant)',
-              fontSize: 'clamp(1.8rem, 2.5vw, 2.4rem)',
-              fontWeight: 600,
-              color: '#2C1810',
-              letterSpacing: '0.02em',
-              marginBottom: '0.4rem',
+              fontSize: 'clamp(1.9rem, 2.6vw, 2.5rem)',
+              fontWeight: 500,
+              color: '#27211D',
+              letterSpacing: '0.01em',
+              lineHeight: 1.15,
+              marginBottom: '0.9rem',
             }}
           >
             Sociedad Peruana de Debate
           </h1>
+          <div style={{ width: 50, height: 2, background: '#A01028', marginBottom: '1.4rem' }} />
           <p
             style={{
               fontFamily: 'var(--font-outfit)',
-              fontSize: '0.72rem',
-              fontWeight: 400,
-              color: 'rgba(160,16,40,0.7)',
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              marginBottom: '2rem',
-            }}
-          />
-          <div
-            style={{
-              width: 50,
-              height: 2,
-              background: '#A01028',
-              margin: '0 auto 2rem',
-            }}
-          />
-          <p
-            style={{
-              fontFamily: 'var(--font-outfit)',
-              fontSize: '0.9rem',
-              color: 'rgba(44,24,16,0.55)',
-              lineHeight: 1.7,
-              fontWeight: 300,
+              fontSize: '0.95rem',
+              color: 'rgba(39,33,29,0.68)',
+              lineHeight: 1.75,
             }}
           >
-            Accede a tu espacio académico y continúa tu formación en liderazgo, debate y pensamiento crítico.
+            {mode === 'register'
+              ? 'Crea una cuenta para acceder a la plataforma de SoPeD y seguir tus actividades. Crear una cuenta no otorga membresía ni beneficios de afiliación.'
+              : 'Accede a tu espacio académico y continúa tu formación en liderazgo, debate y pensamiento crítico.'}
+          </p>
+          <p
+            style={{
+              fontFamily: 'var(--font-outfit)',
+              fontSize: '0.88rem',
+              color: 'rgba(39,33,29,0.75)',
+              lineHeight: 1.7,
+              marginTop: '1.1rem',
+            }}
+          >
+            La membresía es un trámite distinto:{' '}
+            <Link href="/membresia" style={{ color: '#A01028', fontWeight: 600, textDecoration: 'none' }}>
+              conoce cómo afiliarte
+            </Link>
+            .
           </p>
         </div>
       </div>
 
       {/* ─── Form panel ─── */}
       <div
+        className="auth-form"
         style={{
           flex: '0 0 58%',
           display: 'flex',
@@ -378,14 +319,16 @@ export default function LoginPage() {
           justifyContent: 'center',
           alignItems: 'center',
           padding: '4rem 3rem',
-          background: '#FEFCEF',
+          background: '#FFFFFF',
         }}
       >
         <div style={{ width: '100%', maxWidth: 420 }}>
           <div
             style={{
               background: '#fff',
-              border: '1px solid rgba(160,16,40,0.10)',
+              border: '1px solid rgba(39,33,29,0.12)',
+              borderRadius: 16,
+              overflow: 'hidden',
               padding: '2.5rem 2.5rem 2rem',
               position: 'relative',
             }}
@@ -409,7 +352,7 @@ export default function LoginPage() {
                       fontFamily: 'var(--font-cormorant)',
                       fontSize: '1.6rem',
                       fontWeight: 600,
-                      color: '#2C1810',
+                      color: '#27211D',
                       marginBottom: '0.35rem',
                     }}
                   >
@@ -419,7 +362,7 @@ export default function LoginPage() {
                     style={{
                       fontFamily: 'var(--font-outfit)',
                       fontSize: '0.82rem',
-                      color: 'rgba(44,24,16,0.45)',
+                      color: 'rgba(39,33,29,0.68)',
                       fontWeight: 300,
                     }}
                   >
@@ -430,7 +373,7 @@ export default function LoginPage() {
                   style={{
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.78rem',
-                    color: 'rgba(44,24,16,0.55)',
+                    color: 'rgba(39,33,29,0.74)',
                     lineHeight: 1.6,
                     marginBottom: '1.5rem',
                   }}
@@ -475,12 +418,12 @@ export default function LoginPage() {
                     border: 'none',
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.78rem',
-                    color: 'rgba(160,16,40,0.5)',
+                    color: '#A01028',
                     cursor: 'pointer',
                     transition: 'color 0.2s ease',
                   }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#A01028')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(160,16,40,0.5)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = '#A01028')}
                 >
                   Volver al inicio de sesión
                 </button>
@@ -493,23 +436,23 @@ export default function LoginPage() {
                       fontFamily: 'var(--font-cormorant)',
                       fontSize: '1.6rem',
                       fontWeight: 600,
-                      color: '#2C1810',
+                      color: '#27211D',
                       marginBottom: '0.35rem',
                     }}
                   >
-                    {mode === 'register' ? 'Crear cuenta' : 'Iniciar sesión'}
+                    {mode === 'register' ? 'Crear cuenta' : 'Ingresar'}
                   </h2>
                   <p
                     style={{
                       fontFamily: 'var(--font-outfit)',
                       fontSize: '0.82rem',
-                      color: 'rgba(44,24,16,0.45)',
+                      color: 'rgba(39,33,29,0.68)',
                       fontWeight: 300,
                     }}
                   >
                     {mode === 'register'
-                      ? 'Crea una cuenta para ingresar a la plataforma MUN'
-                      : 'Accede a tu cuenta institucional SoPeD'}
+                      ? 'Crea tu cuenta para acceder a la plataforma de SoPeD. Te enviaremos un correo de verificación para activarla. Crear una cuenta no otorga membresía.'
+                      : 'Accede a tu cuenta de SoPeD.'}
                   </p>
                 </div>
 
@@ -523,7 +466,7 @@ export default function LoginPage() {
                         fontWeight: 500,
                         letterSpacing: '0.08em',
                         textTransform: 'uppercase',
-                        color: 'rgba(44,24,16,0.55)',
+                        color: 'rgba(39,33,29,0.74)',
                         marginBottom: '0.5rem',
                       }}
                     >
@@ -533,14 +476,14 @@ export default function LoginPage() {
                       type="email"
                       style={{
                         ...INPUT_STYLE,
-                        borderColor: touched.email && emailError ? 'rgba(200,0,48,0.5)' : 'rgba(160,16,40,0.12)',
+                        borderColor: touched.email && emailError ? 'rgba(200,0,48,0.5)' : 'rgba(39,33,29,0.18)',
                       }}
                       onFocus={(e) => {
                         e.target.style.borderColor = '#A01028'
                         e.target.style.boxShadow = INPUT_FOCUS_STYLE
                       }}
                       onBlur={(e) => {
-                        e.target.style.borderColor = touched.email && emailError ? 'rgba(200,0,48,0.5)' : 'rgba(160,16,40,0.12)'
+                        e.target.style.borderColor = touched.email && emailError ? 'rgba(200,0,48,0.5)' : 'rgba(39,33,29,0.18)'
                         e.target.style.boxShadow = 'none'
                         handleBlur('email')
                       }}
@@ -579,7 +522,7 @@ export default function LoginPage() {
                           fontWeight: 500,
                           letterSpacing: '0.08em',
                           textTransform: 'uppercase',
-                          color: 'rgba(44,24,16,0.55)',
+                          color: 'rgba(39,33,29,0.74)',
                         }}
                       >
                         Contraseña
@@ -593,13 +536,13 @@ export default function LoginPage() {
                             cursor: 'pointer',
                             fontFamily: 'var(--font-outfit)',
                             fontSize: '0.7rem',
-                            color: 'rgba(160,16,40,0.5)',
+                            color: '#A01028',
                             padding: 0,
                             textDecoration: 'none',
                             transition: 'color 0.2s ease',
                           }}
                           onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(160,16,40,0.8)')}
-                          onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(160,16,40,0.5)')}
+                          onMouseLeave={(e) => (e.currentTarget.style.color = '#A01028')}
                         >
                           ¿Olvidaste tu contraseña?
                         </button>
@@ -617,7 +560,7 @@ export default function LoginPage() {
                           e.target.style.boxShadow = INPUT_FOCUS_STYLE
                         }}
                         onBlur={(e) => {
-                          e.target.style.borderColor = 'rgba(160,16,40,0.12)'
+                          e.target.style.borderColor = 'rgba(39,33,29,0.18)'
                           e.target.style.boxShadow = 'none'
                         }}
                         placeholder="••••••••"
@@ -627,6 +570,8 @@ export default function LoginPage() {
                       />
                       <button
                         type="button"
+                        aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                        aria-pressed={showPassword}
                         onClick={() => setShowPassword(!showPassword)}
                         style={{
                           position: 'absolute',
@@ -638,20 +583,22 @@ export default function LoginPage() {
                           cursor: 'pointer',
                           fontFamily: 'var(--font-outfit)',
                           fontSize: '0.65rem',
-                          color: 'rgba(44,24,16,0.3)',
+                          color: 'rgba(39,33,29,0.75)',
                           padding: '0.25rem',
                           transition: 'color 0.2s ease',
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(160,16,40,0.5)')}
-                        onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(44,24,16,0.3)')}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = '#A01028')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(39,33,29,0.75)')}
                       >
                         {showPassword ? 'Ocultar' : 'Mostrar'}
                       </button>
                     </div>
-                    {mode === 'register' && passwordStrength && touched.password && (
+                    {mode === 'register' && (
                       <>
-                        <PasswordStrengthBar strength={passwordStrength} />
-                        <PasswordRequirements checks={passwordStrength.checks} />
+                        {passwordStrength && touched.password && (
+                          <PasswordStrengthBar strength={passwordStrength} />
+                        )}
+                        <PasswordRequirements checks={validatePassword(formData.password).strength.checks} />
                       </>
                     )}
                   </div>
@@ -665,7 +612,7 @@ export default function LoginPage() {
                         cursor: 'pointer',
                         fontFamily: 'var(--font-outfit)',
                         fontSize: '0.78rem',
-                        color: 'rgba(44,24,16,0.45)',
+                        color: 'rgba(39,33,29,0.68)',
                         fontWeight: 300,
                       }}
                     >
@@ -689,7 +636,7 @@ export default function LoginPage() {
                       style={{
                         fontFamily: 'var(--font-outfit)',
                         fontSize: '0.78rem',
-                        color: 'rgba(200,0,48,0.85)',
+                        color: 'var(--state-error)',
                         padding: '0.6rem 0.875rem',
                         background: 'rgba(200,0,48,0.06)',
                         border: '1px solid rgba(200,0,48,0.2)',
@@ -725,7 +672,7 @@ export default function LoginPage() {
                       ? 'Verificando acceso…'
                       : mode === 'register'
                       ? 'Crear cuenta'
-                      : 'Ingresar a la plataforma'}
+                      : 'Ingresar'}
                   </button>
                 </div>
               </>
@@ -737,7 +684,7 @@ export default function LoginPage() {
               style={{
                 fontFamily: 'var(--font-outfit)',
                 fontSize: '0.82rem',
-                color: 'rgba(44,24,16,0.4)',
+                color: 'rgba(39,33,29,0.68)',
                 textAlign: 'center',
                 marginTop: '1.5rem',
               }}
@@ -767,8 +714,23 @@ export default function LoginPage() {
           <p
             style={{
               fontFamily: 'var(--font-outfit)',
+              fontSize: '0.82rem',
+              color: 'rgba(39,33,29,0.74)',
+              textAlign: 'center',
+              marginTop: '0.6rem',
+            }}
+          >
+            ¿Buscas ser miembro de SoPeD?{' '}
+            <Link href="/membresia" style={{ color: '#A01028', fontWeight: 600, textDecoration: 'none' }}>
+              Conoce la membresía
+            </Link>
+          </p>
+
+          <p
+            style={{
+              fontFamily: 'var(--font-outfit)',
               fontSize: '0.68rem',
-              color: 'rgba(160,16,40,0.35)',
+              color: 'rgba(39,33,29,0.72)',
               textAlign: 'center',
               marginTop: '2rem',
               letterSpacing: '0.04em',

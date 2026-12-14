@@ -73,8 +73,16 @@ export default function MUNAdmin() {
       'estado'
     ]
 
+    // CSV seguro: comillas escapadas y prefijo anti-inyección de fórmulas
+    // (celdas que empiezan con =, +, -, @ o |) para Excel/Sheets.
+    const escapeCSV = (value: unknown) => {
+      let text = String(value ?? '')
+      if (/^[=+\-@|]/.test(text)) text = `'${text}`
+      return `"${text.replace(/"/g, '""')}"`
+    }
+
     const rows = data.map(item =>
-      headers.map(h => `"${item[h] ?? ''}"`).join(',')
+      headers.map(h => escapeCSV(item[h])).join(',')
     )
 
     const csv = [headers.join(','), ...rows].join('\n')
@@ -93,7 +101,7 @@ export default function MUNAdmin() {
       const { data: { user } } = await supabase.auth.getUser()
 
       if (!user) {
-        router.push('/mun/login')
+        router.push('/login')
         return
       }
 
@@ -106,13 +114,13 @@ export default function MUNAdmin() {
 
       if (profileError) {
         console.error(profileError)
-        router.push('/mun/login')
+        router.push('/login')
         return
       }
 
       // Only allow admin or chair (future expansion)
       if (profile?.role !== 'admin') {
-        router.push('/mun/login')
+        router.push('/login')
         return
       }
 

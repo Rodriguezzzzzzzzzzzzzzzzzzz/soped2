@@ -1,0 +1,4 @@
+tarea_id,proyecto_id,titulo,descripcion,responsable_persona_id,estado,fecha_limite,creada_por
+TAR-001,PRO-001,Preparar materiales del piloto,Tarea sintética de ejemplo.,PER-006,pendiente,2027-01-20,PER-002
+TAR-002,PRO-001,Revisar enlaces de Classroom,Tarea sintética de ejemplo.,PER-002,en_curso,2027-01-18,PER-002
+TAR-003,PRO-002,Tarea del proyecto ajeno,Solo visible para su equipo.,PER-007,pendiente,2027-01-25,PER-007
