@@ -14,7 +14,6 @@ const leftLinks = [
 const rightLinks = [
   { label: 'MUN', href: '/mun' },
   { label: 'Debate', href: '/debate-escolar' },
-  { label: 'Transparencia', href: '/transparencia-y-contenido' },
 ]
 
 const navLinks = [...leftLinks, ...rightLinks]
@@ -86,15 +85,7 @@ export default function Navbar() {
     <>
       <nav className="pub-nav" aria-label="Navegación principal">
         <div className="pub-nav__bar">
-          {/* Enlaces izquierdos (escritorio) */}
-          <div className="pub-nav__side pub-nav__side--left">
-            {leftLinks.map(renderLink)}
-          </div>
-
-          {/* Espaciador lateral (móvil/tablet): equilibra la columna del menú */}
-          <span className="pub-nav__spacer" aria-hidden="true" />
-
-          {/* Marca centrada respecto del ancho útil en todos los tamaños */}
+          {/* Marca: centrada en móvil/tablet, alineada a la izquierda en escritorio */}
           <Link href="/" className="pub-nav__logo" onClick={closeMenu} aria-label="SoPeD — Inicio">
             <Image
               src="/logo soped simple.png"
@@ -106,13 +97,15 @@ export default function Navbar() {
             <span className="pub-nav__brand-sub">Sociedad Peruana de Debate</span>
           </Link>
 
-          {/* Enlaces derechos + acciones (escritorio) */}
-          <div className="pub-nav__side pub-nav__side--right">
-            {rightLinks.map(renderLink)}
-            <div className="pub-nav__actions">
-              <Link href="/login" className="pub-nav__signin">Ingresar</Link>
-              <Link href="/membresia" className="pub-nav__cta">Ser miembro</Link>
-            </div>
+          {/* Navegación de escritorio */}
+          <nav className="pub-nav__links" aria-label="Secciones">
+            {navLinks.map(renderLink)}
+          </nav>
+
+          {/* Acciones de escritorio */}
+          <div className="pub-nav__actions">
+            <Link href="/login" className="pub-nav__signin">Ingresar</Link>
+            <Link href="/membresia" className="pub-nav__cta">Ser miembro</Link>
           </div>
 
           {/* Botón de menú (móvil) */}

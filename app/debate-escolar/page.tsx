@@ -83,10 +83,10 @@ export default function DebateEscolarPage() {
 
       <div className="stats-strip">
         {[
-          { n: "12+", l: "Ediciones Nacionales" },
-          { n: "200+", l: "Instituciones Participantes" },
-          { n: "1,500+", l: "Debatientes por Año" },
-          { n: "3", l: "Niveles de Competencia" },
+          { n: "2016", l: "Año de fundación" },
+          { n: "Anual", l: "Frecuencia del concurso" },
+          { n: "3", l: "Categorías del torneo" },
+          { n: "Cusco", l: "Sede institucional" },
         ].map((s) => (
           <div key={s.l} className="stat-item">
             <span className="stat-number">{s.n}</span>

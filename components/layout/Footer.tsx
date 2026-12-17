@@ -95,6 +95,7 @@ export default function Footer() {
             <div className="flex flex-col gap-3">
               {[
                 { label: 'Programas', href: '/programas' },
+                { label: 'Clubes de debate', href: '/clubes' },
                 { label: 'Eventos', href: '/eventos' },
                 { label: 'SoPeD MUN', href: '/mun' },
                 { label: 'Debate Escolar', href: '/debate-escolar' },
@@ -116,7 +117,7 @@ export default function Footer() {
               {[
                 { label: 'Nosotros', href: '/nosotros' },
                 { label: 'Inscripción', href: '/inscripcion' },
-                { label: 'Transparencia y contenido', href: '/transparencia-y-contenido' },
+                { label: 'Transparencia', href: '/transparencia-y-contenido' },
                 { label: 'Ingresar', href: '/login' },
               ].map((l) => (
                 <Link key={l.href} href={l.href} className="btn-text" style={{ fontSize: '0.82rem' }}>

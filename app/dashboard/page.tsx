@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth, ensureUserProfile, getUserProfile } from '@/lib/firebase'
-import Navbar from '@/components/layout/Navbar'
 import DashboardLayout from '@/components/dashboard/DashboardLayout'
 import EventsPanel from '@/components/dashboard/EventsPanel'
 import CertificatesPanel from '@/components/dashboard/CertificatesPanel'
@@ -236,7 +235,6 @@ export default function DashboardPage() {
 
   return (
     <>
-      <Navbar />
       <DashboardLayout
         activePanel={activePanel}
         onNavigate={setActivePanel}

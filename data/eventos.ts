@@ -31,7 +31,7 @@ export const eventos: Evento[] = [
     tipo: 'Modelo de Naciones Unidas',
     descripcion:
       'Modelo de Naciones Unidas de nivel internacional. Debate diplomático, resoluciones y formación en política global.',
-    publico: 'Estudiantes delegados y asesores de instituciones educativas.',
+    publico: 'Estudiantes escolares y universitarios, y asesores de instituciones educativas.',
     estadoTexto: 'Edición 2027 · Presencial',
     href: '/mun/',
     imagen: {

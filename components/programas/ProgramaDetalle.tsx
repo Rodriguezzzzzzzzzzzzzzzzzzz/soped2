@@ -5,6 +5,11 @@ import Link from 'next/link'
 import { whatsappConsulta, type Programa } from '@/data/programas'
 import Reveal from './Reveal'
 
+const MUN_PREREGISTRO_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdVYmiG7359XW-jUuTUfrfo17F7fWXWGtzXxbdjXR5cNbx1OA/viewform?usp=publish-editor'
+const MUN_PREREGISTRO_EMBED =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdVYmiG7359XW-jUuTUfrfo17F7fWXWGtzXxbdjXR5cNbx1OA/viewform?embedded=true'
+
 const styles = `
   .pd-hero { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .pd-photoWrap { overflow: hidden; border-radius: 16px; background: var(--pub-surface-2); }
@@ -48,6 +53,14 @@ const styles = `
   .pd-temarioGrid { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .pd-closeMun { background: var(--pub-surface); border: 1px solid var(--pub-line); border-radius: 20px; padding: clamp(1.75rem, 4vw, 2.75rem); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
   .pd-closeMun__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.95rem; flex-shrink: 0; }
+  .pd-formEmbed { max-width: 760px; margin: 0 auto; }
+  .pd-formEmbed__head { max-width: 640px; margin: 0 auto 1.6rem; }
+  .pd-formEmbed__head p { font-family: var(--font-outfit); font-size: 0.98rem; line-height: 1.75; color: var(--pub-muted); margin-top: 0.85rem; }
+  .pd-formEmbed__frame { max-width: 640px; margin: 0 auto; border: 1px solid var(--pub-line); border-radius: 18px; overflow: hidden; background: #ffffff; }
+  .pd-formEmbed__frame iframe { display: block; width: 100%; height: 1611px; border: 0; background: #ffffff; }
+  @media (max-width: 640px) {
+    .pd-formEmbed__frame iframe { height: 1850px; }
+  }
   @media (max-width: 900px) {
     .pd-temarioGrid { grid-template-columns: 1fr; gap: 1.75rem; }
     .pd-closeMun { flex-direction: column; align-items: flex-start; }
@@ -102,20 +115,33 @@ export default function ProgramaDetalle({ programa, disenoCompacto = false }: { 
 
   const waLink = whatsappConsulta(programa)
   const esAbierta = programa.estado === 'inscripcion-abierta'
-  const accionPrincipal = esAbierta ? 'Inscribirme' : 'Consultar por WhatsApp'
-  const hrefPrincipal = esAbierta ? `/inscripcion?program=${programa.id}` : waLink
-  const ariaPrincipal = esAbierta
-    ? `Inscribirme en ${programa.nombre}`
-    : `Consultar por WhatsApp sobre ${programa.nombre}`
+  const esMun = programa.slug === 'mun-workshop'
+  const accionPrincipal = esMun
+    ? '¡Pre-regístrate gratis aquí!'
+    : esAbierta
+      ? 'Inscribirme'
+      : 'Consultar por WhatsApp'
+  const hrefPrincipal = esMun
+    ? MUN_PREREGISTRO_URL
+    : esAbierta
+      ? `/inscripcion?program=${programa.id}`
+      : waLink
+  const ariaPrincipal = esMun
+    ? `Pre-regístrate gratis en el ${programa.nombre}`
+    : esAbierta
+      ? `Inscribirme en ${programa.nombre}`
+      : `Consultar por WhatsApp sobre ${programa.nombre}`
+  const enlaceExterno = esMun || !esAbierta
 
   useEffect(() => {
     const heroEl = heroCtaRef.current
     if (!heroEl) return
     let heroOut = false
     let formIn = false
+    let embedIn = false
     let footerIn = false
     let formFocus = false
-    const update = () => setStickyVisible(heroOut && !formIn && !footerIn && !formFocus)
+    const update = () => setStickyVisible(heroOut && !formIn && !embedIn && !footerIn && !formFocus)
 
     const heroObs = new IntersectionObserver(
       ([e]) => { heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; update() },
@@ -131,6 +157,16 @@ export default function ProgramaDetalle({ programa, disenoCompacto = false }: { 
         { threshold: 0.08 }
       )
       formObs.observe(formEl)
+    }
+
+    const embedEl = document.getElementById('formulario')
+    let embedObs: IntersectionObserver | undefined
+    if (embedEl) {
+      embedObs = new IntersectionObserver(
+        ([e]) => { embedIn = e.isIntersecting; update() },
+        { threshold: 0.08 }
+      )
+      embedObs.observe(embedEl)
     }
 
     const footerEl = document.querySelector('footer')
@@ -153,6 +189,7 @@ export default function ProgramaDetalle({ programa, disenoCompacto = false }: { 
     return () => {
       heroObs.disconnect()
       formObs?.disconnect()
+      embedObs?.disconnect()
       footerObs?.disconnect()
       document.removeEventListener('focusin', onFocusIn)
       document.removeEventListener('focusout', onFocusOut)
@@ -269,15 +306,19 @@ const temarioModulos = (
               </dl>
 
               <div className="pd-actions" ref={heroCtaRef}>
-                <a href={hrefPrincipal} className="soped-btn soped-btn--primary pd-wa-btn" target={esAbierta ? undefined : '_blank'} rel={esAbierta ? undefined : 'noopener noreferrer'} aria-label={ariaPrincipal}>
-                  {!esAbierta && <WhatsAppIcon />}
+                <a href={hrefPrincipal} className="soped-btn soped-btn--primary pd-wa-btn" target={enlaceExterno ? '_blank' : undefined} rel={enlaceExterno ? 'noopener noreferrer' : undefined} aria-label={ariaPrincipal}>
+                  {!esAbierta && !esMun && <WhatsAppIcon />}
                   {accionPrincipal}
                 </a>
                 <a href="#temario" className="soped-btn soped-btn--ghost">
                   Ver temario
                 </a>
               </div>
-              {!esAbierta && (
+              {esMun ? (
+                <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', marginTop: '0.9rem', maxWidth: '46ch' }}>
+                  Se abrirá Google Forms en una pestaña nueva. El enlace directo es la opción recomendada; también puedes usar el formulario integrado al final de la página.
+                </p>
+              ) : !esAbierta && (
                 <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', marginTop: '0.9rem', maxWidth: '42ch' }}>
                   Se abrirá WhatsApp con un mensaje listo sobre {programa.nombre}: revísalo y envíalo desde allí.
                 </p>
@@ -373,32 +414,63 @@ const temarioModulos = (
         <div className="soped-container">
           {disenoCompacto ? (
             <Reveal>
-              <div className="pd-closeMun">
-                <div style={{ maxWidth: '34rem' }}>
-                  <div className="soped-eyebrow">
-                    <span className="soped-eyebrow__line" aria-hidden="true" />
-                    <span>Próxima edición e inversión</span>
+              {esMun ? (
+                <div className="pd-closeMun">
+                  <div style={{ maxWidth: '36rem' }}>
+                    <div className="soped-eyebrow">
+                      <span className="soped-eyebrow__line" aria-hidden="true" />
+                      <span>Pre-registro gratuito</span>
+                    </div>
+                    <h2 id="contacto-title" className="soped-section__h2">
+                      Pre-regístrate en el MUN Workshop
+                    </h2>
+                    <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '1rem', lineHeight: 1.75, color: 'var(--pub-muted)', marginTop: '0.8rem' }}>
+                      Completa el formulario de pre-registro para la próxima edición. El pre-registro no tiene costo.
+                    </p>
+                    <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.9rem', lineHeight: 1.7, color: 'var(--pub-muted)', marginTop: '0.7rem' }}>
+                      El enlace directo es la opción recomendada. También puedes completar el formulario integrado al final de esta página.
+                    </p>
                   </div>
-                  <h2 id="contacto-title" className="soped-section__h2">
-                    Conoce la próxima edición
-                  </h2>
-                  <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '1rem', lineHeight: 1.75, color: 'var(--pub-muted)', marginTop: '0.8rem' }}>
-                    Consulta las fechas, los horarios y la inversión de {programa.nombre}.
-                  </p>
+                  <div className="pd-closeMun__actions">
+                    <a href={MUN_PREREGISTRO_URL} className="soped-btn soped-btn--primary" target="_blank" rel="noopener noreferrer" aria-label={`Pre-regístrate gratis en el ${programa.nombre}`}>
+                      ¡Pre-regístrate gratis aquí!
+                    </a>
+                    <a href={waLink} className="pd-textlink" target="_blank" rel="noopener noreferrer">
+                      Consultar fechas e inversión por WhatsApp
+                    </a>
+                    <Link href="/programas/" className="pd-textlink">
+                      Ver otros programas
+                    </Link>
+                  </div>
                 </div>
-                <div className="pd-closeMun__actions">
-                  <a href={waLink} className="soped-btn soped-btn--primary pd-wa-btn" target="_blank" rel="noopener noreferrer" aria-label={`Consultar por WhatsApp sobre ${programa.nombre}`}>
-                    <WhatsAppIcon />
-                    Consultar por WhatsApp
-                  </a>
-                  <Link href="/programas/" className="pd-textlink">
-                    Ver otros programas
-                  </Link>
-                  <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', maxWidth: '30ch' }}>
-                    Se abrirá WhatsApp con tu consulta preparada.
-                  </p>
+              ) : (
+                <div className="pd-closeMun">
+                  <div style={{ maxWidth: '34rem' }}>
+                    <div className="soped-eyebrow">
+                      <span className="soped-eyebrow__line" aria-hidden="true" />
+                      <span>Próxima edición e inversión</span>
+                    </div>
+                    <h2 id="contacto-title" className="soped-section__h2">
+                      Conoce la próxima edición
+                    </h2>
+                    <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '1rem', lineHeight: 1.75, color: 'var(--pub-muted)', marginTop: '0.8rem' }}>
+                      Consulta las fechas, los horarios y la inversión de {programa.nombre}.
+                    </p>
+                  </div>
+                  <div className="pd-closeMun__actions">
+                    <a href={waLink} className="soped-btn soped-btn--primary pd-wa-btn" target="_blank" rel="noopener noreferrer" aria-label={`Consultar por WhatsApp sobre ${programa.nombre}`}>
+                      <WhatsAppIcon />
+                      Consultar por WhatsApp
+                    </a>
+                    <Link href="/programas/" className="pd-textlink">
+                      Ver otros programas
+                    </Link>
+                    <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', maxWidth: '30ch' }}>
+                      Se abrirá WhatsApp con tu consulta preparada.
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
             </Reveal>
           ) : (
             <Reveal>
@@ -429,19 +501,58 @@ const temarioModulos = (
         </div>
       </section>
 
+      {esMun && (
+        <section id="formulario" className="soped-section" style={{ paddingTop: 0, scrollMarginTop: '110px' }} aria-labelledby="formulario-title">
+          <Reveal className="soped-container">
+            <div className="pd-formEmbed">
+              <div className="pd-formEmbed__head">
+                <div className="soped-eyebrow">
+                  <span className="soped-eyebrow__line" aria-hidden="true" />
+                  <span>Formulario integrado</span>
+                </div>
+                <h2 id="formulario-title" className="soped-section__h2">
+                  Pre-registro en esta página
+                </h2>
+                <p>
+                  Alternativa al enlace directo. Si el formulario no carga aquí, usa el botón de pre-registro.
+                </p>
+                <p style={{ marginTop: '0.6rem' }}>
+                  <a href={MUN_PREREGISTRO_URL} className="pd-textlink" target="_blank" rel="noopener noreferrer">
+                    Abrir el formulario en una pestaña nueva
+                  </a>
+                </p>
+              </div>
+              <div className="pd-formEmbed__frame">
+                <iframe
+                  src={MUN_PREREGISTRO_EMBED}
+                  title="Formulario de pre-registro del MUN Workshop"
+                  width={640}
+                  height={1611}
+                  loading="lazy"
+                >
+                  Cargando…
+                </iframe>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
+
 {/* ═══ Barra móvil de acción ═══ */}
       <div className={`pd-sticky${stickyVisible ? ' pd-sticky--visible' : ''}`} aria-hidden={!stickyVisible}>
-        <span className="pd-sticky__text">{programa.nombre}<br />Próxima edición por confirmar</span>
+        <span className="pd-sticky__text">
+          {programa.nombre}<br />{esMun ? 'Pre-registro gratuito' : 'Próxima edición por confirmar'}
+        </span>
         <a
           href={hrefPrincipal}
           className="soped-btn soped-btn--primary pd-sticky__btn pd-wa-btn"
-          target={esAbierta ? undefined : '_blank'}
-          rel={esAbierta ? undefined : 'noopener noreferrer'}
+          target={enlaceExterno ? '_blank' : undefined}
+          rel={enlaceExterno ? 'noopener noreferrer' : undefined}
           tabIndex={stickyVisible ? 0 : -1}
           aria-label={ariaPrincipal}
         >
-          {!esAbierta && <WhatsAppIcon />}
-          {accionPrincipal}
+          {!esAbierta && !esMun && <WhatsAppIcon />}
+          {esMun ? 'Pre-regístrate gratis' : accionPrincipal}
         </a>
       </div>
     </>

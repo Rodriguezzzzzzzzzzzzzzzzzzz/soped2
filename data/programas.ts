@@ -58,7 +58,7 @@ export const programas: Programa[] = [
     comoSeTrabaja: 'Aprende mediante ejercicios guiados y simulaciones de comité: negocia, redacta documentos diplomáticos y practica la respuesta a crisis, con retroalimentación sobre tu desempeño.',
 
     publico:
-      'Estudiantes de secundaria y universitarios que quieren iniciarse o prepararse como delegados MUN.',
+      'Estudiantes escolares y universitarios que quieren iniciarse o prepararse como delegados MUN.',
     imagen: {
       src: '/img/team/lucero.jpg',
       alt: 'Delegada de SoPeD frente a un panel con emblemas de Naciones Unidas',

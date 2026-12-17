@@ -14,8 +14,8 @@ import Link from 'next/link'
  * muestra una frase breve y el correo institucional de la persona. En
  * pantallas táctiles el mismo contenido aparece con un toque.
  *
- * Pendiente: Steven aún no tiene cargo confirmado; Zait, Alonzo, Steven y
- * Sophie todavía no tienen correo asignado en la lista institucional.
+ * Pendiente: Zait, Alonzo, Steven y Sophie todavía no tienen correo
+ * asignado en la lista institucional.
  */
 type Member = {
   name: string
@@ -51,19 +51,18 @@ const directoryMembers: Member[] = [
     phrase: 'Convierte los planes en semanas que sí se cumplen.',
   },
   {
-    // Retrato pendiente: se muestran las iniciales hasta subir la foto.
     name: 'Gabriel André Guzmán Salazar',
     role: 'Dirección de Operaciones y Estrategia',
     initials: 'GG',
+    image: '/img/team/gabriel.webp',
     email: 'gabrielguzman@soped.pe',
     phrase: 'Piensa el evento completo antes de que empiece.',
   },
   {
-    // Retrato pendiente: la tarjeta muestra las iniciales hasta que
-    // se suba la fotografía oficial.
     name: 'Alonzo Ruben Arredondo Velasco',
     role: 'Tesorería',
     initials: 'AA',
+    image: '/img/team/alonzo.webp',
     phrase: 'Cuida los números para que las ideas no se detengan.',
   },
   {
@@ -75,10 +74,10 @@ const directoryMembers: Member[] = [
     phrase: 'Traduce lo que hacemos a palabras que se entienden.',
   },
   {
-    // Retrato pendiente: se muestran las iniciales hasta subir la foto.
     name: 'John Guillermo Pilares Aique',
     role: 'Dirección de Relaciones Interinstitucionales',
     initials: 'JP',
+    image: '/img/team/guillermo.webp',
     email: 'guillermopilares@soped.pe',
     phrase: 'Construye puentes que terminan en alianzas.',
   },
@@ -91,10 +90,10 @@ const directoryMembers: Member[] = [
     phrase: 'Hace que ayudar se sienta como pertenecer.',
   },
   {
-    // Retrato pendiente: se muestran las iniciales hasta subir la foto.
     name: 'Sophie Severich Rojas',
     role: 'Dirección del Capítulo Amazónico de Sonrisas',
     initials: 'SS',
+    image: '/img/team/sophie.webp',
     phrase: 'Lleva el capítulo donde antes no había llegado.',
   },
   {
@@ -139,7 +138,7 @@ const directoryMembers: Member[] = [
   },
   {
     name: 'Jharrison Mendoza Fari',
-    role: '',
+    role: 'Dirección de la Cumbre Regional de Políticas Públicas',
     initials: 'JM',
     image: '/img/team/jharrison.webp',
     email: 'jharrisonmendoza@soped.pe',
@@ -147,7 +146,7 @@ const directoryMembers: Member[] = [
   },
   {
     name: 'Steven Nelson Morales Quico',
-    role: '',
+    role: 'Debate Presidencial',
     initials: 'SM',
     image: '/img/team/steven.webp',
     phrase: 'Aparece justo cuando hace falta una mano.',

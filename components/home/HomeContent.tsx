@@ -52,14 +52,19 @@ function Hero() {
   return (
     <section className="pub-hero" aria-labelledby="hero-title">
       <div className="pub-hero__frame">
-        <img
+        <video
           className="pub-hero__img"
-          src="/img/hero-mun.jpg"
-          alt="Bandera del Perú flameando sobre cerros"
-          width={1280}
-          height={720}
-          fetchPriority="high"
-        />
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/img/hero-mun.jpg"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/hero-bandera.mp4" type="video/mp4" />
+        </video>
         <div className="pub-hero__scrim" aria-hidden="true" />
         <div className="pub-hero__content">
           <p className="pub-hero__eyebrow">Sociedad Peruana de Debate</p>

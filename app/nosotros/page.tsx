@@ -64,6 +64,7 @@ const styles = `
     .n-values { grid-template-columns: 1fr; }
     .n-legal { grid-template-columns: 1fr; }
   }
+  .n-open__photo.n-open__photo--team { aspect-ratio: 1 / 1; object-position: center; }
 `
 
 export default function NosotrosPage() {
@@ -105,11 +106,11 @@ export default function NosotrosPage() {
             </div>
           </div>
           <img
-            className="n-open__photo"
-            src="/img/team/mateo.jpg"
-            alt="Integrante de SoPeD frente a un muro de piedra en Cusco"
-            width={1000}
-            height={1333}
+            className="n-open__photo n-open__photo--team"
+            src="/nosotros.png"
+            alt="Miembros de la Sociedad Peruana de Debate reunidos"
+            width={1080}
+            height={1080}
             fetchPriority="high"
           />
         </div>
@@ -142,11 +143,11 @@ export default function NosotrosPage() {
             </p>
             <h3 className="n-h3">A quién nos dirigimos</h3>
             <p className="n-body">
-              Estudiantes de secundaria que participan en competencias de
-              debate escolar, y universitarios que se forman para delegar en
-              Modelos de Naciones Unidas, dirigir comités o enseñar a otros.
-              En ambos casos, el trabajo es el mismo: investigar, estructurar
-              y argumentar mejor.
+              Estudiantes escolares que participan en competencias de debate,
+              y universitarios que se forman para delegar en Modelos de
+              Naciones Unidas, dirigir comités o enseñar a otros. En ambos
+              casos, el trabajo es el mismo: investigar, estructurar y
+              argumentar mejor.
             </p>
           </div>
         </div>
