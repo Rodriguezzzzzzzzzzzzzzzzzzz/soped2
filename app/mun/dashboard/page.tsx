@@ -23,6 +23,12 @@ export default function MunDashboardPage() {
     setLoading(true)
     setError(null)
 
+    if (!db) {
+      setError('Firebase no está configurado en este entorno.')
+      setLoading(false)
+      return
+    }
+
     const unsubDelegaciones = onSnapshot(collection(db, 'delegates'), (snap) => {
       const data = snap.docs.map(d => ({ id: d.id, ...(d.data() as any) }))
       setDelegaciones(data)

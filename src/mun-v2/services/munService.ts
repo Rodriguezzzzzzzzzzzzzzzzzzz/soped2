@@ -11,11 +11,13 @@ import { doc, getDoc, setDoc, onSnapshot, Unsubscribe } from 'firebase/firestore
 const SESSIONS_COLLECTION = 'committee_sessions'
 
 export async function saveSessionState(committeeId: string, state: CommitteeState): Promise<void> {
+  if (!db) return
   const ref = doc(db, SESSIONS_COLLECTION, committeeId)
   await setDoc(ref, state as Record<string, unknown>)
 }
 
 export async function loadSessionState(committeeId: string): Promise<CommitteeState | null> {
+  if (!db) return null
   const ref = doc(db, SESSIONS_COLLECTION, committeeId)
   const snap = await getDoc(ref)
   if (!snap.exists()) return null
@@ -27,6 +29,7 @@ export function subscribeSessionState(
   onData: (state: CommitteeState) => void,
   onError?: (err: Error) => void,
 ): Unsubscribe {
+  if (!db) return () => {}
   const ref = doc(db, SESSIONS_COLLECTION, committeeId)
   return onSnapshot(
     ref,

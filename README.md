@@ -45,5 +45,15 @@ Abrir [http://localhost:3000](http://localhost:3000)
 
 ## Variables de entorno
 
-No se requieren variables de entorno para el deploy inicial.
-Para producción con base de datos, añadir en Cloudflare Pages → Settings → Environment variables.
+El sitio público puede exportarse sin variables de entorno. Para habilitar la autenticación, el panel de usuario y las inscripciones MUN en producción, configurar en Cloudflare Pages → Settings → Environment variables (ver `.env.example`):
+
+- `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+- `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
+- `NEXT_PUBLIC_FIREBASE_APP_ID`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+Sin estas variables, el build estático se completa y las páginas públicas funcionan; las rutas de autenticación y administración quedan inactivas hasta configurarlas.

@@ -68,10 +68,13 @@ export const getDeviceId = deviceId
  */
 export async function syncConference(doc: CommandDoc): Promise<{ status: SyncStatus; detail: string }> {
   try {
-    const [{ auth, db }, firestore] = await Promise.all([
+    const [{ auth, db, isFirebaseConfigured }, firestore] = await Promise.all([
       import('@/lib/firebase'),
       import('firebase/firestore'),
     ])
+    if (!isFirebaseConfigured || !auth || !db) {
+      return { status: 'sin-servidor', detail: 'Servidor no configurado: guardado solo local.' }
+    }
     const user = auth.currentUser
     if (!user) return { status: 'sin-servidor', detail: 'Sin sesión de servidor: guardado solo local.' }
     const ref = firestore.doc(db, 'munCommand', doc.id)

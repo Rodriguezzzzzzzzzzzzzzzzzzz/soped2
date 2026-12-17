@@ -16,6 +16,10 @@ export default function VerifyEmailPage() {
   const [cooldown, setCooldown] = useState(0)
 
   useEffect(() => {
+    if (!auth) {
+      router.push('/login')
+      return
+    }
     const unsub = onAuthStateChanged(auth, (user) => {
       if (!user) {
         router.push('/login')
@@ -51,6 +55,10 @@ export default function VerifyEmailPage() {
 
   const handleCheckVerification = async () => {
     setState('checking')
+    if (!auth) {
+      router.push('/login')
+      return
+    }
     if (auth.currentUser) {
       await auth.currentUser.reload()
       if (auth.currentUser.emailVerified) {
@@ -59,6 +67,8 @@ export default function VerifyEmailPage() {
         setState('pending')
         setMessage('Aún no verificas tu correo. Revisa tu bandeja de entrada.')
       }
+    } else {
+      router.push('/login')
     }
   }
 

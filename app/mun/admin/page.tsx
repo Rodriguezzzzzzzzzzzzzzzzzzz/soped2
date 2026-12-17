@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { supabase } from '@/lib/supabase'
+import { supabase, isSupabaseConfigured } from '@/lib/supabase'
 
 export default function MUNAdmin() {
   const router = useRouter()
@@ -98,6 +98,12 @@ export default function MUNAdmin() {
 
   useEffect(() => {
     const init = async () => {
+      if (!isSupabaseConfigured || !supabase) {
+        setLoading(false)
+        router.push('/login')
+        return
+      }
+
       const { data: { user } } = await supabase.auth.getUser()
 
       if (!user) {

@@ -4,7 +4,7 @@ import type { SecurityEvent, SecurityEventType } from './types'
 import { AUTH_CONFIG } from './config'
 
 export async function logSecurityEvent(event: SecurityEvent): Promise<void> {
-  if (!AUTH_CONFIG.audit.enabled) return
+  if (!AUTH_CONFIG.audit.enabled || !db) return
 
   try {
     const eventData = {
@@ -27,6 +27,8 @@ export async function getRecentSecurityEvents(
   uid: string,
   maxResults: number = 20
 ): Promise<SecurityEvent[]> {
+  if (!db) return []
+
   try {
     const q = query(
       collection(db, 'security_events'),
@@ -45,6 +47,8 @@ export async function getLoginAttempts(
   email: string,
   windowMinutes: number = 15
 ): Promise<number> {
+  if (!db) return 0
+
   try {
     const since = new Date(Date.now() - windowMinutes * 60 * 1000)
     const q = query(

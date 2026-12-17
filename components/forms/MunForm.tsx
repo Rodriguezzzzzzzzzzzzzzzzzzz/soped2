@@ -22,6 +22,11 @@ export default function MunForm() {
   const handleSubmit = async () => {
     console.log('ENVIANDO A SUPABASE...')
 
+    if (!supabase) {
+      alert('El formulario no está disponible en este entorno.')
+      return
+    }
+
     const res = await supabase
       .from('mun_applications')
       .insert([

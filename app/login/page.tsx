@@ -111,6 +111,7 @@ export default function LoginPage() {
   const emailTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
+    if (!auth) return
     const unsub = onAuthStateChanged(auth, (user) => {
       if (user && user.emailVerified && !redirecting) {
         setRedirecting(true)

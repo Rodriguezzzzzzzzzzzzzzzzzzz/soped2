@@ -38,6 +38,11 @@ export function useRolesStore() {
   const canCreateSession = () => isAdmin() || isChair()
 
   useEffect(() => {
+    if (!auth) {
+      setCurrentUser(null)
+      setLoading(false)
+      return
+    }
     const unsub = onAuthStateChanged(auth, async (user) => {
       try {
         setLoading(true)

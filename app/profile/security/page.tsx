@@ -15,6 +15,11 @@ export default function SecurityPage() {
   const [verifySent, setVerifySent] = useState(false)
 
   useEffect(() => {
+    if (!auth) {
+      setLoading(false)
+      router.push('/login')
+      return
+    }
     const unsub = onAuthStateChanged(auth, (u) => {
       setLoading(false)
       if (!u) {
@@ -28,7 +33,7 @@ export default function SecurityPage() {
   }, [router])
 
   const handleResendVerification = async () => {
-    if (!auth.currentUser) return
+    if (!auth || !auth.currentUser) return
     await sendEmailVerification(auth.currentUser)
     setVerifySent(true)
     setTimeout(() => setVerifySent(false), 5000)

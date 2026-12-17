@@ -138,6 +138,10 @@ export default function InscripcionPage() {
 
   const submit = async () => {
     if (!isValid) return
+    if (!supabase) {
+      alert('El formulario no está disponible en este entorno.')
+      return
+    }
     setLoading(true)
     try {
       const { error } = await supabase.from('mun_applications').insert([{

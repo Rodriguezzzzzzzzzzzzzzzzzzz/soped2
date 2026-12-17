@@ -26,6 +26,11 @@ export default function MUNPage() {
 
   // 🔐 AUTH CHECK
   useEffect(() => {
+    if (!auth || !db) {
+      router.push('/login')
+      return
+    }
+
     const unsubAuth = onAuthStateChanged(auth, (u) => {
       if (!u) {
         router.push('/login')

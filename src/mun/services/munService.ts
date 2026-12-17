@@ -69,27 +69,32 @@ export const munService = {
   // ── LISTING METHODS ───────────────────────────────────────
 
   async getCommittees(): Promise<any[]> {
+    if (!db) return []
     const snap = await getDocs(collection(db, 'committees'))
     return snap.docs.map(d => ({ id: d.id, ...(d.data() as any) }))
   },
 
   async getSessions(): Promise<any[]> {
+    if (!db) return []
     const snap = await getDocs(collection(db, 'mun_sessions'))
     return snap.docs.map(d => ({ id: d.id, ...(d.data() as any) }))
   },
 
   async getDelegations(): Promise<any[]> {
+    if (!db) return []
     const snap = await getDocs(collection(db, 'delegates'))
     return snap.docs.map(d => ({ id: d.id, ...(d.data() as any) }))
   },
 
   // ── EVENTS ───────────────────────────────────────────────
   async getEvents(): Promise<MunEvent[]> {
+    if (!db) return []
     const snap = await getDocs(collection(db, 'mun_events'))
     return snap.docs.map(d => ({ id: d.id, ...(d.data() as any) }))
   },
 
   async createEvent(payload: CreateEventPayload): Promise<MunEvent> {
+    if (!db) throw new Error('Firebase no está configurado.')
     const ref = await addDoc(collection(db, 'mun_events'), {
       ...payload,
       createdAt: new Date().toISOString(),
@@ -100,6 +105,7 @@ export const munService = {
 
   // ── SESSIONS ─────────────────────────────────────────────
   async createSession(payload: CreateSessionPayload): Promise<MunSession> {
+    if (!db) throw new Error('Firebase no está configurado.')
     const ref = await addDoc(collection(db, 'mun_sessions'), {
       ...payload,
       startedAt: new Date().toISOString(),
@@ -110,12 +116,14 @@ export const munService = {
 
   // ── COMMITTEES ───────────────────────────────────────────
   async getCommittee(id: string): Promise<CommitteeState | null> {
+    if (!db) return null
     const snap = await getDoc(doc(db, 'committees', id))
     if (!snap.exists()) return null
     return { id: snap.id, ...(snap.data() as any) }
   },
 
   async createCommittee(payload: CreateCommitteePayload): Promise<CommitteeState> {
+    if (!db) throw new Error('Firebase no está configurado.')
     const ref = await addDoc(collection(db, 'committees'), {
       ...payload,
       phase: 'setup',
@@ -126,11 +134,13 @@ export const munService = {
   },
 
   async updatePhase(committeeId: string, phase: CommitteeState['phase']): Promise<void> {
+    if (!db) return
     await updateDoc(doc(db, 'committees', committeeId), { phase })
   },
 
   // ── MOTIONS ──────────────────────────────────────────────
   async saveMotion(committeeId: string, motion: Motion): Promise<void> {
+    if (!db) return
     await addDoc(collection(db, 'committees', committeeId, 'motions'), {
       ...motion,
       createdAt: new Date().toISOString(),
@@ -139,6 +149,7 @@ export const munService = {
 
   // ── SCORES ───────────────────────────────────────────────
   async saveScore(committeeId: string, entry: ScoreEntry): Promise<void> {
+    if (!db) return
     await addDoc(collection(db, 'committees', committeeId, 'scores'), {
       ...entry,
       createdAt: new Date().toISOString(),
@@ -146,6 +157,7 @@ export const munService = {
   },
 
   async getScores(committeeId: string): Promise<ScoreEntry[]> {
+    if (!db) return []
     const q = query(collection(db, 'committees', committeeId, 'scores'))
     const snap = await getDocs(q)
     return snap.docs.map(d => d.data() as ScoreEntry)
@@ -153,6 +165,7 @@ export const munService = {
 
   // ── RANKING ──────────────────────────────────────────────
   async publishRanking(committeeId: string): Promise<void> {
+    if (!db) return
     await updateDoc(doc(db, 'committees', committeeId), {
       ranking_published: true,
       closed_at: new Date().toISOString(),

@@ -30,6 +30,9 @@ const ACTION_CODE_SETTINGS: ActionCodeSettings = {
   handleCodeInApp: false,
 }
 
+const AUTH_NOT_CONFIGURED =
+  'La autenticación no está configurada en este entorno. Contacta al administrador del sitio.'
+
 const FIREBASE_ERROR_MESSAGES: Record<string, string> = {
   'auth/email-already-in-use': 'No se pudo completar el registro. Verifica tus datos e inténtalo de nuevo.',
   'auth/invalid-credential': 'Credenciales inválidas.',
@@ -80,6 +83,8 @@ export const AuthService = {
     password: string,
     displayName?: string
   ): Promise<AuthResult> {
+    if (!auth) return { success: false, error: AUTH_NOT_CONFIGURED }
+
     const sanitizedEmail = sanitizeInput(email.trim().toLowerCase())
 
     const emailCheck = validateEmail(sanitizedEmail)
@@ -132,6 +137,8 @@ export const AuthService = {
     password: string,
     rememberMe: boolean = false
   ): Promise<AuthResult> {
+    if (!auth) return { success: false, error: AUTH_NOT_CONFIGURED }
+
     const sanitizedEmail = sanitizeInput(email.trim().toLowerCase())
 
     if (!sanitizedEmail || !password) {
@@ -175,6 +182,8 @@ export const AuthService = {
   },
 
   async logout(): Promise<void> {
+    if (!auth) return
+
     const currentUser = auth.currentUser
     await signOut(auth)
     if (currentUser) {
@@ -186,6 +195,8 @@ export const AuthService = {
   },
 
   async sendPasswordReset(email: string): Promise<AuthResult> {
+    if (!auth) return { success: false, error: AUTH_NOT_CONFIGURED }
+
     const sanitizedEmail = sanitizeInput(email.trim().toLowerCase())
 
     const emailCheck = validateEmail(sanitizedEmail)
@@ -206,6 +217,8 @@ export const AuthService = {
   },
 
   async sendVerificationEmail(): Promise<AuthResult> {
+    if (!auth) return { success: false, error: AUTH_NOT_CONFIGURED }
+
     const user = auth.currentUser
     if (!user) {
       return { success: false, error: 'No hay sesión activa.' }
@@ -224,6 +237,8 @@ export const AuthService = {
   },
 
   async verifyEmailWithCode(code: string): Promise<AuthResult> {
+    if (!auth) return { success: false, error: AUTH_NOT_CONFIGURED }
+
     try {
       await applyActionCode(auth, code)
       await logSecurityEvent({
@@ -237,16 +252,21 @@ export const AuthService = {
   },
 
   getCurrentUser(): AuthUser | null {
+    if (!auth) return null
+
     const firebaseUser = auth.currentUser
     if (!firebaseUser) return null
     return mapFirebaseUser(firebaseUser)
   },
 
   getEmailVerified(): boolean {
+    if (!auth) return false
     return auth.currentUser?.emailVerified ?? false
   },
 
   getVerificationStatus(): VerificationStatus {
+    if (!auth) return 'locked'
+
     const user = auth.currentUser
     if (!user) return 'locked'
     if (user.emailVerified) return 'verified'
@@ -254,6 +274,11 @@ export const AuthService = {
   },
 
   onAuthStateChanged(callback: (user: AuthUser | null) => void): () => void {
+    if (!auth) {
+      callback(null)
+      return () => {}
+    }
+
     return onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
         const user = await getOrCreateUserProfile(firebaseUser)

@@ -131,6 +131,13 @@ export default function DashboardPage() {
   useEffect(() => {
     let cancelled = false
 
+    if (!auth) {
+      setLoading(false)
+      setUser(null)
+      router.push('/login')
+      return
+    }
+
     // Fallback timeout: if Firebase auth doesn't fire within 6s, give up
     const fallback = setTimeout(() => {
       if (!cancelled) {
