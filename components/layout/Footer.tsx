@@ -95,6 +95,7 @@ export default function Footer() {
             <div className="flex flex-col gap-3">
               {[
                 { label: 'Programas', href: '/programas' },
+                { label: 'Funda tu club', href: '/funda-tu-club' },
                 { label: 'Clubes de debate', href: '/clubes' },
                 { label: 'Eventos', href: '/eventos' },
                 { label: 'SoPeD MUN', href: '/mun' },

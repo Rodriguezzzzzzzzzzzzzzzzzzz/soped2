@@ -46,7 +46,17 @@ const styles = `
   .pd-steps__num { font-family: var(--font-cormorant); font-size: 1.25rem; font-style: italic; color: var(--pub-red); }
   .pd-steps__row h3 { font-family: var(--font-cormorant); font-size: 1.35rem; font-weight: 500; color: var(--pub-ink); margin-bottom: 0.3rem; }
   .pd-steps__row p { font-family: var(--font-outfit); font-size: 0.95rem; line-height: 1.75; color: var(--pub-muted); max-width: 60ch; }
-  .pd-wa-btn { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .soped-btn.pd-wa-btn { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.42rem 1.45rem 0.42rem 0.42rem; min-height: 48px; }
+  .pd-wa-btn__badge { width: 2.05rem; height: 2.05rem; border-radius: 999px; background: #ffffff; color: var(--pub-red); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
+  .pd-wa-btn__badge svg { width: 1.08rem; height: 1.08rem; display: block; }
+  .soped-btn.pd-wa-btn--ghost { background: #ffffff; color: var(--pub-red); border-color: rgba(160, 16, 40, 0.34); }
+  .soped-btn.pd-wa-btn--ghost .pd-wa-btn__badge { background: var(--pub-red); color: #ffffff; }
+  .soped-btn.pd-wa-btn--ghost:hover { background: var(--pub-red-soft); border-color: var(--pub-red); color: var(--pub-red-dark); }
+  .pd-actions .soped-btn:focus-visible, .pd-closeMun__actions .soped-btn:focus-visible, .pd-sticky__btn:focus-visible { outline: 2px solid var(--pub-ink); outline-offset: 3px; }
+  @media (hover: hover) {
+    .soped-btn.pd-wa-btn:hover .pd-wa-btn__badge { transform: scale(1.06); }
+  }
+  .pd-wa-note { font-family: var(--font-outfit); font-size: 0.85rem; line-height: 1.6; color: var(--pub-muted); }
   .pd-textlink { font-family: var(--font-outfit); font-size: 0.95rem; font-weight: 600; color: var(--pub-red); text-decoration: none; }
   .pd-textlink:hover { color: var(--pub-red-dark); text-decoration: underline; text-underline-offset: 4px; }
   .pd-textlink:focus-visible { outline: 2px solid var(--pub-red); outline-offset: 3px; border-radius: 4px; }
@@ -66,6 +76,9 @@ const styles = `
     .pd-closeMun { flex-direction: column; align-items: flex-start; }
   }
   .pd-sticky { display: none; }
+  .pd-sticky__copy { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+  .pd-sticky__name { font-family: var(--font-outfit); font-size: 0.84rem; font-weight: 600; color: var(--pub-ink); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pd-sticky__status { font-family: var(--font-outfit); font-size: 0.72rem; line-height: 1.35; color: var(--pub-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 900px) {
     .pd-hero { grid-template-columns: 1fr; gap: 1.75rem; }
     .pd-hero__photo { aspect-ratio: 16 / 10; object-position: center 30%; }
@@ -75,35 +88,37 @@ const styles = `
   }
   @media (max-width: 768px) {
     .pd-sticky {
-      display: flex; align-items: center; gap: 1rem;
-      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 9000;
-      background: #ffffff; border: 1px solid var(--pub-line); border-radius: 14px;
-      padding: 0.7rem 0.8rem 0.7rem 1.1rem;
+      display: flex; align-items: center; gap: 0.85rem;
+      position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 9000;
+      background: #ffffff; border: 1px solid var(--pub-line); border-radius: 16px;
+      padding: 0.55rem 0.6rem 0.55rem 1rem;
       transform: translateY(140%); transition: transform 0.3s ease;
     }
     .pd-sticky--visible { transform: translateY(0); }
-    .pd-sticky__text { font-family: var(--font-outfit); font-size: 0.85rem; font-weight: 600; color: var(--pub-ink); line-height: 1.35; flex: 1; }
-    .pd-sticky__btn { flex-shrink: 0; padding: 0.65rem 1.15rem; }
+    .pd-sticky__btn { flex-shrink: 0; }
+    .soped-btn.pd-wa-btn.pd-sticky__btn { padding: 0.4rem 0.95rem 0.4rem 0.4rem; min-height: 44px; }
+    .pd-sticky__btn .pd-wa-btn__badge { width: 1.8rem; height: 1.8rem; }
+    .pd-sticky__btn .pd-wa-btn__badge svg { width: 0.95rem; height: 0.95rem; }
   }
   @media (max-width: 480px) {
-    .pd-sticky { flex-wrap: wrap; row-gap: 0.5rem; }
-    .pd-sticky__text { flex: 1 1 100%; }
-    .pd-sticky__btn { flex: 1 1 100%; justify-content: center; white-space: normal; text-align: center; }
     .pd-actions .soped-btn, .pd-closeMun__actions .soped-btn { max-width: 100%; }
   }
+  @media (max-width: 360px) {
+    .pd-sticky { gap: 0.5rem; padding-left: 0.8rem; padding-right: 0.5rem; }
+    .soped-btn.pd-wa-btn.pd-sticky__btn { gap: 0.5rem; padding-right: 0.8rem; }
+    .pd-sticky__name { font-size: 0.76rem; }
+    .pd-sticky__status { font-size: 0.66rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .pd-chev, .pd-sticky, .pd-hero__photo, .pd-acc__panel { transition: none; }
-    .pd-hero:hover .pd-hero__photo { transform: none; }
+    .pd-chev, .pd-sticky, .pd-hero__photo, .pd-acc__panel, .pd-wa-btn__badge { transition: none; }
+    .pd-hero:hover .pd-hero__photo, .soped-btn.pd-wa-btn:hover .pd-wa-btn__badge { transform: none; }
   }
 `
 
 export function WhatsAppIcon() {
   return (
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-      <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-      <g transform="translate(4.6 4.6) scale(0.62)">
-        <path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-      </g>
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.83 9.83 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.2 8.2 0 0 1-1.26-4.4c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.02 2.56.13.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z" />
     </svg>
   )
 }
@@ -116,11 +131,13 @@ export default function ProgramaDetalle({ programa, disenoCompacto = false }: { 
   const waLink = whatsappConsulta(programa)
   const esAbierta = programa.estado === 'inscripcion-abierta'
   const esMun = programa.slug === 'mun-workshop'
+  const accionWhatsApp = 'Escribir por WhatsApp'
+  const etiquetaWhatsApp = `Escribir por WhatsApp sobre ${programa.nombre} (se abre en una pestaña nueva)`
   const accionPrincipal = esMun
     ? '¡Pre-regístrate gratis aquí!'
     : esAbierta
       ? 'Inscribirme'
-      : 'Consultar por WhatsApp'
+      : accionWhatsApp
   const hrefPrincipal = esMun
     ? MUN_PREREGISTRO_URL
     : esAbierta
@@ -130,7 +147,7 @@ export default function ProgramaDetalle({ programa, disenoCompacto = false }: { 
     ? `Pre-regístrate gratis en el ${programa.nombre}`
     : esAbierta
       ? `Inscribirme en ${programa.nombre}`
-      : `Consultar por WhatsApp sobre ${programa.nombre}`
+      : etiquetaWhatsApp
   const enlaceExterno = esMun || !esAbierta
 
   useEffect(() => {
@@ -301,13 +318,21 @@ const temarioModulos = (
                 </div>
                 <div className="pd-ficha__row">
                   <dt>Próxima edición</dt>
-                  <dd>Por confirmar — consulta por WhatsApp para conocer fechas e inversión.</dd>
+                  <dd>Por confirmar — escribe por WhatsApp para conocer fechas e inversión.</dd>
                 </div>
               </dl>
 
               <div className="pd-actions" ref={heroCtaRef}>
-                <a href={hrefPrincipal} className="soped-btn soped-btn--primary pd-wa-btn" target={enlaceExterno ? '_blank' : undefined} rel={enlaceExterno ? 'noopener noreferrer' : undefined} aria-label={ariaPrincipal}>
-                  {!esAbierta && !esMun && <WhatsAppIcon />}
+                <a
+                  href={hrefPrincipal}
+                  className={`soped-btn soped-btn--primary${!esAbierta && !esMun ? ' pd-wa-btn' : ''}`}
+                  target={enlaceExterno ? '_blank' : undefined}
+                  rel={enlaceExterno ? 'noopener noreferrer' : undefined}
+                  aria-label={ariaPrincipal}
+                >
+                  {!esAbierta && !esMun && (
+                    <span className="pd-wa-btn__badge" aria-hidden="true"><WhatsAppIcon /></span>
+                  )}
                   {accionPrincipal}
                 </a>
                 <a href="#temario" className="soped-btn soped-btn--ghost">
@@ -319,8 +344,8 @@ const temarioModulos = (
                   Se abrirá Google Forms en una pestaña nueva. El enlace directo es la opción recomendada; también puedes usar el formulario integrado al final de la página.
                 </p>
               ) : !esAbierta && (
-                <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', marginTop: '0.9rem', maxWidth: '42ch' }}>
-                  Se abrirá WhatsApp con un mensaje listo sobre {programa.nombre}: revísalo y envíalo desde allí.
+                <p className="pd-wa-note" style={{ marginTop: '0.9rem', maxWidth: '44ch' }}>
+                  Se abrirá WhatsApp con un mensaje listo sobre {programa.nombre}; puedes revisarlo antes de enviarlo.
                 </p>
               )}
             </div>
@@ -435,9 +460,13 @@ const temarioModulos = (
                     <a href={MUN_PREREGISTRO_URL} className="soped-btn soped-btn--primary" target="_blank" rel="noopener noreferrer" aria-label={`Pre-regístrate gratis en el ${programa.nombre}`}>
                       ¡Pre-regístrate gratis aquí!
                     </a>
-                    <a href={waLink} className="pd-textlink" target="_blank" rel="noopener noreferrer">
-                      Consultar fechas e inversión por WhatsApp
+                    <a href={waLink} className="soped-btn pd-wa-btn pd-wa-btn--ghost" target="_blank" rel="noopener noreferrer" aria-label={etiquetaWhatsApp}>
+                      <span className="pd-wa-btn__badge" aria-hidden="true"><WhatsAppIcon /></span>
+                      {accionWhatsApp}
                     </a>
+                    <p className="pd-wa-note" style={{ maxWidth: '30ch' }}>
+                      Se abrirá WhatsApp con un mensaje listo sobre {programa.nombre}; puedes revisarlo antes de enviarlo.
+                    </p>
                     <Link href="/programas/" className="pd-textlink">
                       Ver otros programas
                     </Link>
@@ -458,16 +487,16 @@ const temarioModulos = (
                     </p>
                   </div>
                   <div className="pd-closeMun__actions">
-                    <a href={waLink} className="soped-btn soped-btn--primary pd-wa-btn" target="_blank" rel="noopener noreferrer" aria-label={`Consultar por WhatsApp sobre ${programa.nombre}`}>
-                      <WhatsAppIcon />
-                      Consultar por WhatsApp
+                    <a href={waLink} className="soped-btn soped-btn--primary pd-wa-btn" target="_blank" rel="noopener noreferrer" aria-label={etiquetaWhatsApp}>
+                      <span className="pd-wa-btn__badge" aria-hidden="true"><WhatsAppIcon /></span>
+                      {accionWhatsApp}
                     </a>
+                    <p className="pd-wa-note" style={{ maxWidth: '30ch' }}>
+                      Se abrirá WhatsApp con un mensaje listo sobre {programa.nombre}; puedes revisarlo antes de enviarlo.
+                    </p>
                     <Link href="/programas/" className="pd-textlink">
                       Ver otros programas
                     </Link>
-                    <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', maxWidth: '30ch' }}>
-                      Se abrirá WhatsApp con tu consulta preparada.
-                    </p>
                   </div>
                 </div>
               )}
@@ -485,17 +514,19 @@ const temarioModulos = (
                 Consulta las fechas, los horarios y la inversión de {programa.nombre}.
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1.4rem', flexWrap: 'wrap', marginTop: '1.6rem' }}>
-                <a href={waLink} className="soped-btn soped-btn--primary pd-wa-btn" target="_blank" rel="noopener noreferrer" aria-label={`Consultar por WhatsApp sobre ${programa.nombre}`}>
-                  <WhatsAppIcon />
-                  Consultar por WhatsApp
-                </a>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.65rem' }}>
+                  <a href={waLink} className="soped-btn soped-btn--primary pd-wa-btn" target="_blank" rel="noopener noreferrer" aria-label={etiquetaWhatsApp}>
+                    <span className="pd-wa-btn__badge" aria-hidden="true"><WhatsAppIcon /></span>
+                    {accionWhatsApp}
+                  </a>
+                  <p className="pd-wa-note" style={{ maxWidth: '44ch' }}>
+                    Se abrirá WhatsApp con un mensaje listo sobre {programa.nombre}; puedes revisarlo antes de enviarlo.
+                  </p>
+                </div>
                 <Link href="/programas/" className="pd-textlink">
                   Ver otros programas
                 </Link>
               </div>
-              <p style={{ fontFamily: 'var(--font-outfit)', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--pub-muted)', marginTop: '1rem', maxWidth: '46ch' }}>
-                Se abrirá WhatsApp con tu consulta preparada.
-              </p>
             </Reveal>
           )}
         </div>
@@ -540,19 +571,22 @@ const temarioModulos = (
 
 {/* ═══ Barra móvil de acción ═══ */}
       <div className={`pd-sticky${stickyVisible ? ' pd-sticky--visible' : ''}`} aria-hidden={!stickyVisible}>
-        <span className="pd-sticky__text">
-          {programa.nombre}<br />{esMun ? 'Pre-registro gratuito' : 'Próxima edición por confirmar'}
+        <span className="pd-sticky__copy">
+          <span className="pd-sticky__name">{programa.nombre}</span>
+          <span className="pd-sticky__status">{esMun ? 'Pre-registro gratuito' : 'Próxima edición por confirmar'}</span>
         </span>
         <a
           href={hrefPrincipal}
-          className="soped-btn soped-btn--primary pd-sticky__btn pd-wa-btn"
+          className={`soped-btn soped-btn--primary pd-sticky__btn${!esAbierta && !esMun ? ' pd-wa-btn' : ''}`}
           target={enlaceExterno ? '_blank' : undefined}
           rel={enlaceExterno ? 'noopener noreferrer' : undefined}
           tabIndex={stickyVisible ? 0 : -1}
           aria-label={ariaPrincipal}
         >
-          {!esAbierta && !esMun && <WhatsAppIcon />}
-          {esMun ? 'Pre-regístrate gratis' : accionPrincipal}
+          {!esAbierta && !esMun && (
+            <span className="pd-wa-btn__badge" aria-hidden="true"><WhatsAppIcon /></span>
+          )}
+          {esMun ? 'Pre-regístrate' : esAbierta ? 'Inscribirme' : 'Escribir'}
         </a>
       </div>
     </>

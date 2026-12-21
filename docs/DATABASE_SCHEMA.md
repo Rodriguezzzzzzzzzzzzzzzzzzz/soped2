@@ -393,6 +393,60 @@ CREATE INDEX idx_scores_delegate ON scores(delegate_id);
 
 ---
 
+## Tablas de Clubes
+
+### `club_interest_requests` — Solicitudes del formulario `/funda-tu-club`
+
+Solicitudes de reunión enviadas desde la página pública “Funda tu club de debate”.
+La migración completa (incluida la política RLS de solo inserción pública) está en
+[`docs/migrations/2026-12-17_club_interest_requests.sql`](migrations/2026-12-17_club_interest_requests.sql).
+
+```sql
+CREATE TABLE public.club_interest_requests (
+  id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_type     TEXT NOT NULL CHECK (request_type IN ('fundar', 'fortalecer')),
+  institution_name TEXT NOT NULL,
+  institution_type TEXT NOT NULL CHECK (institution_type IN ('colegio', 'instituto', 'universidad')),
+  city_region      TEXT NOT NULL,
+  contact_name     TEXT NOT NULL,
+  contact_role     TEXT NOT NULL CHECK (contact_role IN ('estudiante', 'docente', 'autoridad', 'otro')),
+  email            TEXT NOT NULL,
+  whatsapp         TEXT,
+  interest_areas   TEXT[] NOT NULL DEFAULT '{}'
+                     CHECK (interest_areas <@ ARRAY['Debate', 'Oratoria', 'Modelos de Naciones Unidas', 'Por definir']::TEXT[]),
+  context          TEXT CHECK (context IS NULL OR char_length(context) <= 600),
+  consent          BOOLEAN NOT NULL CHECK (consent = TRUE),
+  status           TEXT NOT NULL DEFAULT 'nuevo'
+                     CHECK (status IN ('nuevo', 'en_revision', 'contactado', 'cerrado')),
+  created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_club_interest_created ON public.club_interest_requests (created_at DESC);
+CREATE INDEX idx_club_interest_status ON public.club_interest_requests (status);
+
+ALTER TABLE public.club_interest_requests ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "club_interest_public_insert"
+  ON public.club_interest_requests
+  FOR INSERT TO anon, authenticated
+  WITH CHECK (true);
+
+-- La clave anónima no puede leer, actualizar ni eliminar solicitudes.
+REVOKE SELECT, UPDATE, DELETE, TRUNCATE ON public.club_interest_requests FROM anon, authenticated;
+GRANT INSERT ON public.club_interest_requests TO anon, authenticated;
+```
+
+**Pendiente de configuración:** ejecutar la migración en Supabase antes de habilitar
+el envío en línea. La estructura vigente sustituye al borrador anterior de esta misma
+migración (`whatsapp`, `interest_areas` y `context`, sin cantidad de interesados); si
+ese borrador se ejecutó en un entorno de pruebas, hay que recrear la tabla. La
+notificación automática por correo a `alianzas@soped.pe` no está implementada (no hay
+servicio transaccional ni API route por el export estático); mientras tanto, las
+solicitudes se revisan en la tabla y el formulario conserva los datos y ofrece un
+`mailto:` prellenado si el registro no puede confirmarse.
+
+---
+
 ## Resumen de Relaciones
 
 ```

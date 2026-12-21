@@ -1,18 +1,16 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
 export default function NotFound() {
   return (
     <div
       style={{
-        minHeight: '100vh',
+        minHeight: 'calc(100vh - var(--navbar-height))',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '2rem',
-        background:
-          'radial-gradient(circle at top, #1a0008 0%, #040202 60%, #000000 100%)',
-        color: 'white',
+        padding: 'clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 2.5rem)',
+        background: 'var(--pub-surface, #faf8f4)',
+        color: 'var(--pub-ink, #27211d)',
       }}
     >
       <div
@@ -20,34 +18,37 @@ export default function NotFound() {
           maxWidth: '720px',
           width: '100%',
           textAlign: 'center',
-          background: 'rgba(255,255,255,0.05)',
-          border: '1px solid rgba(255,255,255,0.1)',
-          borderRadius: '24px',
-          padding: '2.5rem',
-          backdropFilter: 'blur(12px)',
+          background: '#ffffff',
+          border: '1px solid var(--pub-line, rgba(39, 33, 29, 0.12))',
+          borderRadius: '22px',
+          padding: 'clamp(2rem, 5vw, 3.5rem)',
         }}
       >
-        <Image
-          src="/placard.svg"
-          alt="Página no encontrada"
-          width={420}
-          height={420}
-          priority
+        <span
+          aria-hidden="true"
           style={{
-            width: '100%',
-            maxWidth: '420px',
-            height: 'auto',
-            margin: '0 auto 1.5rem',
+            display: 'block',
+            marginBottom: '1.25rem',
+            fontFamily: 'var(--font-cormorant)',
+            fontSize: 'clamp(4.5rem, 12vw, 7.5rem)',
+            fontWeight: 400,
+            lineHeight: 0.8,
+            letterSpacing: '-0.04em',
+            color: 'var(--pub-red, #a01028)',
           }}
-        />
+        >
+          404
+        </span>
 
         <p
           style={{
-            fontSize: '0.95rem',
-            letterSpacing: '0.2em',
+            margin: '0 0 0.75rem',
+            fontFamily: 'var(--font-outfit)',
+            fontSize: '0.72rem',
+            fontWeight: 600,
+            letterSpacing: '0.16em',
             textTransform: 'uppercase',
-            opacity: 0.7,
-            marginBottom: '0.5rem',
+            color: 'var(--pub-red, #a01028)',
           }}
         >
           Punto de Orden (404)
@@ -55,8 +56,14 @@ export default function NotFound() {
 
         <h1
           style={{
-            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
             margin: 0,
+            fontFamily: 'var(--font-cormorant)',
+            fontSize: 'clamp(2.4rem, 5.5vw, 3.8rem)',
+            fontWeight: 400,
+            lineHeight: 1.02,
+            letterSpacing: '-0.025em',
+            color: 'var(--pub-ink, #27211d)',
+            textWrap: 'balance',
           }}
         >
           Esa moción no está en orden.
@@ -64,9 +71,12 @@ export default function NotFound() {
 
         <p
           style={{
-            marginTop: '1rem',
-            opacity: 0.8,
-            lineHeight: 1.7,
+            maxWidth: '46ch',
+            margin: '1rem auto 0',
+            fontFamily: 'var(--font-outfit)',
+            fontSize: '1rem',
+            lineHeight: 1.75,
+            color: 'var(--pub-muted, rgba(39, 33, 29, 0.68))',
           }}
         >
           La página que buscas no fue admitida a debate. Es posible que nunca haya existido, haya sido retirada de la agenda o que la dirección esté fuera de orden.
@@ -74,16 +84,8 @@ export default function NotFound() {
 
         <Link
           href="/"
-          style={{
-            display: 'inline-block',
-            marginTop: '1.5rem',
-            padding: '0.9rem 1.4rem',
-            borderRadius: '12px',
-            background: 'white',
-            color: '#040202',
-            textDecoration: 'none',
-            fontWeight: 700,
-          }}
+          className="soped-btn soped-btn--primary"
+          style={{ marginTop: '1.75rem' }}
         >
           Regresar al debate
         </Link>

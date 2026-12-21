@@ -355,7 +355,7 @@ input, textarea, select, button, .btn-primary, .btn-secondary, .btn-membership, 
 #splash-lock {
   position: fixed;
   inset: 0;
-  background: #1C0408;
+  background: #a01028;
   z-index: 999999;
   display: flex;
   align-items: center;
@@ -2737,6 +2737,171 @@ body { background-color: #ffffff; color: var(--pub-ink); }
 @media (max-width: 900px) {
   .pub-intro { grid-template-columns: 1fr; }
   .pub-intro__img { aspect-ratio: 16 / 11; }
+}
+
+/* ═══ Apoyo institucional: fundar un club de debate ═══ */
+.pub-clubes { padding-top: 0; }
+.pub-clubes__shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+  overflow: hidden;
+  border: 1px solid rgba(39, 33, 29, 0.14);
+  border-radius: 22px;
+  background: #faf8f4;
+}
+.pub-clubes__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(2rem, 4.8vw, 4rem);
+}
+.pub-clubes__eyebrow { margin-bottom: 1.15rem; }
+.pub-clubes__title {
+  font-family: var(--font-cormorant);
+  font-size: clamp(2.05rem, 3.5vw, 2.9rem);
+  font-weight: 400;
+  color: var(--pub-ink);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.pub-clubes__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+.pub-clubes__line > span { display: block; }
+.pub-clubes__title em { font-style: italic; color: var(--pub-red); }
+.pub-clubes__body {
+  font-family: var(--font-outfit);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--pub-muted);
+  max-width: 50ch;
+  margin-top: 1.15rem;
+}
+.pub-clubes__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.35rem;
+  margin-top: 1.9rem;
+}
+.pub-clubes__cta {
+  gap: 0.55rem;
+  padding: 0.88rem 1.65rem;
+  box-shadow: none;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+.pub-clubes__cta:hover { transform: translateY(-1px); }
+.pub-clubes__cta:active { transform: translateY(0) scale(0.985); }
+.pub-clubes__cta-arrow {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pub-clubes__cta:hover .pub-clubes__cta-arrow { transform: translateX(4px); }
+.pub-clubes__audience {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-outfit);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pub-muted);
+}
+.pub-clubes__audience-line {
+  width: 1rem;
+  height: 1px;
+  background: var(--pub-red);
+  flex-shrink: 0;
+}
+.pub-clubes__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  color: #ffffff;
+  background: var(--pub-red);
+}
+.pub-clubes__panel-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-outfit);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+.pub-clubes__panel-label::before {
+  content: '';
+  width: 1.25rem;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+.pub-clubes__steps {
+  list-style: none;
+  margin: 1.05rem 0 0;
+  padding: 0;
+}
+.pub-clubes__step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: start;
+  padding: 1.05rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pub-clubes__step:first-child { border-top: 0; padding-top: 0.35rem; }
+.pub-clubes__step:last-child { padding-bottom: 0.25rem; }
+.pub-clubes__step:hover { transform: translateX(4px); }
+.pub-clubes__step-num {
+  font-family: var(--font-cormorant);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.72);
+  min-width: 1.7rem;
+}
+.pub-clubes__step-copy { display: flex; flex-direction: column; gap: 0.25rem; }
+.pub-clubes__step-copy strong {
+  font-family: var(--font-outfit);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #ffffff;
+}
+.pub-clubes__step-copy span {
+  font-family: var(--font-outfit);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+}
+@media (max-width: 900px) {
+  .pub-clubes__shell { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .pub-clubes__actions { width: 100%; }
+  .pub-clubes__cta { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub-clubes__cta,
+  .pub-clubes__cta-arrow,
+  .pub-clubes__step { transition: none; }
 }
 
 .pub-feature {

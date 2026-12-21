@@ -97,11 +97,11 @@
   -webkit-user-drag: none;
 }
 
-/* El wordmark blanco de Mentoría exige fondo oscuro; el resto de marcas
-   mantiene el soporte marfil para no alterar su color corporativo. */
+/* El wordmark blanco de Mentoría necesita un soporte de alto contraste:
+   usamos el carmesí institucional en lugar de un fondo oscuro. */
 .card[data-institution='mentoria'] .logoSupport {
-  background: #1c0408;
-  border-color: rgba(236, 229, 214, 0.18);
+  background: var(--pub-red, #a01028);
+  border-color: var(--pub-red, #a01028);
 }
 
 /* Logotipos anchos (ICAC, GYAct y Mentoría): se equilibran por anchura.

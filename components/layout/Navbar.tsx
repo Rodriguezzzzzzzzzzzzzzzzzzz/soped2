@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation'
 const leftLinks = [
   { label: 'Nosotros', href: '/nosotros' },
   { label: 'Programas', href: '/programas' },
+  { label: 'Funda tu club', href: '/funda-tu-club' },
   { label: 'Eventos', href: '/eventos' },
 ]
 
@@ -24,6 +25,8 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState<string | null>(null)
 
   useEffect(() => {
+    setActiveSection(null)
+
     const sectionIds = navLinks
       .map((l) => l.href.replace('/', ''))
       .filter(Boolean)
@@ -50,7 +53,10 @@ export default function Navbar() {
     })
 
     return () => observers.forEach((o) => o.disconnect())
-  }, [])
+  }, [pathname])
+
+  const isCurrentPath = (href: string) =>
+    pathname === href || pathname === `${href}/` || pathname.startsWith(`${href}/`)
 
   const toggleMenu = () => setMenuOpen((prev) => !prev)
   const closeMenu = () => setMenuOpen(false)
@@ -68,13 +74,14 @@ export default function Navbar() {
 
   const renderLink = (link: (typeof navLinks)[number]) => {
     const id = link.href.replace('/', '')
-    const isActive = pathname === link.href || activeSection === id
+    const current = isCurrentPath(link.href)
+    const isActive = current || activeSection === id
     return (
       <Link
         key={link.href}
         href={link.href}
         className={`pub-nav__link${isActive ? ' pub-nav__link--active' : ''}`}
-        aria-current={pathname === link.href ? 'page' : undefined}
+        aria-current={current ? 'page' : undefined}
       >
         {link.label}
       </Link>
@@ -146,7 +153,8 @@ export default function Navbar() {
           <nav className="soped-mobile-menu__nav" aria-label="Menú móvil">
             {navLinks.map((link, i) => {
               const id = link.href.replace('/', '')
-              const isActive = pathname === link.href || activeSection === id
+              const current = isCurrentPath(link.href)
+              const isActive = current || activeSection === id
 
               return (
                 <Link
@@ -155,7 +163,7 @@ export default function Navbar() {
                   onClick={closeMenu}
                   className={`soped-mobile-menu__link ${isActive ? 'soped-mobile-menu__link--active' : ''}`}
                   style={{ animationDelay: `${i * 60}ms` }}
-                  aria-current={pathname === link.href ? 'page' : undefined}
+                  aria-current={current ? 'page' : undefined}
                 >
                   <span className="soped-mobile-menu__link-text">{link.label}</span>
                   <span className="soped-mobile-menu__link-indicator" />

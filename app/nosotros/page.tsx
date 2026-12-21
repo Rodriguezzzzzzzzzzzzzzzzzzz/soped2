@@ -54,7 +54,7 @@ const styles = `
   .n-steps__row p { font-family: var(--font-outfit); font-size: 0.95rem; line-height: 1.75; color: var(--pub-muted); max-width: 58ch; }
   .n-close { background: var(--pub-surface); border: 1px solid var(--pub-line); border-radius: 20px; padding: clamp(2rem, 5vw, 3.25rem); display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
   .n-legal { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.5rem, 3.5vw, 2.5rem); background: var(--pub-surface); border: 1px solid var(--pub-line); border-radius: 20px; }
-  .n-legal__brand { display: grid; place-items: center; padding: clamp(1rem, 2.5vw, 1.6rem) clamp(1.25rem, 3vw, 2rem); background: #1c0408; border-radius: 14px; }
+  .n-legal__brand { display: grid; place-items: center; padding: clamp(1rem, 2.5vw, 1.6rem) clamp(1.25rem, 3vw, 2rem); background: var(--pub-red); border-radius: 14px; }
   .n-legal__brand img { display: block; width: 100%; max-width: 320px; height: auto; }
   @media (max-width: 900px) {
     .n-open { grid-template-columns: 1fr; }

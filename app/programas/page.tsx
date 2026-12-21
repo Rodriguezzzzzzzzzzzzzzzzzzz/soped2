@@ -47,21 +47,22 @@ const styles = `
   .pr-compare__text { font-family: var(--font-outfit); font-size: 1.05rem; font-weight: 500; color: var(--pub-ink); transition: color 0.25s ease; }
   .pr-compare__program { font-family: var(--font-outfit); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pub-red); white-space: nowrap; }
   .pr-close { background: var(--pub-surface); border: 1px solid var(--pub-line); border-radius: 20px; padding: clamp(2rem, 5vw, 3rem); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; flex-wrap: wrap; }
-  .pr-clubes { background: #1c0408; border-radius: 22px; padding: clamp(1.9rem, 4.5vw, 3rem); display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-top: 1rem; }
-  .pr-clubes__tag { font-family: var(--font-outfit); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #e9a6b1; }
+  .pr-clubes { background: var(--pub-red); border-radius: 22px; padding: clamp(1.9rem, 4.5vw, 3rem); display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-top: 1rem; }
+  .pr-clubes__tag { font-family: var(--font-outfit); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #ffdbe1; }
   .pr-clubes h2 { font-family: var(--font-cormorant); font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 400; line-height: 1.05; color: #ffffff; margin-top: 0.75rem; }
-  .pr-clubes p { font-family: var(--font-outfit); font-size: 0.94rem; line-height: 1.75; color: rgba(255, 255, 255, 0.72); margin-top: 0.85rem; max-width: 46ch; }
-  .pr-clubes__side { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; border-left: 1px solid rgba(255, 255, 255, 0.16); padding-left: clamp(1.25rem, 3vw, 2rem); }
+  .pr-clubes p { font-family: var(--font-outfit); font-size: 0.94rem; line-height: 1.75; color: rgba(255, 255, 255, 0.88); margin-top: 0.85rem; max-width: 46ch; }
+  .pr-clubes__side { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; border-left: 1px solid rgba(255, 255, 255, 0.24); padding-left: clamp(1.25rem, 3vw, 2rem); }
   .pr-clubes__facts { display: flex; gap: 1.75rem; flex-wrap: wrap; }
   .pr-clubes__fact strong { display: block; font-family: var(--font-cormorant); font-size: 1.8rem; font-weight: 500; line-height: 1; color: #ffffff; }
-  .pr-clubes__fact span { display: block; font-family: var(--font-outfit); font-size: 0.72rem; line-height: 1.4; color: rgba(255, 255, 255, 0.6); margin-top: 0.3rem; }
-  .pr-clubes__btn { background: #ffffff; color: #1c0408; border: 1px solid #ffffff; }
-  .pr-clubes__btn:hover { background: #f3efe6; border-color: #f3efe6; color: #1c0408; }
+  .pr-clubes__fact span { display: block; font-family: var(--font-outfit); font-size: 0.72rem; line-height: 1.4; color: rgba(255, 255, 255, 0.82); margin-top: 0.3rem; }
+  .pr-clubes__btn { background: #ffffff; color: var(--pub-red); border: 1px solid #ffffff; }
+  .pr-clubes__btn:hover { background: var(--pub-surface-2); border-color: var(--pub-surface-2); color: var(--pub-red-dark); }
+  .pr-clubes__btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
   @media (max-width: 900px) {
     .pr-block { grid-template-columns: 1fr; gap: 1.5rem; padding: clamp(2rem, 6vw, 3rem) 0; }
     .pr-photo { aspect-ratio: 16 / 10; }
     .pr-clubes { grid-template-columns: 1fr; }
-    .pr-clubes__side { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); padding-left: 0; padding-top: 1.35rem; }
+    .pr-clubes__side { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.24); padding-left: 0; padding-top: 1.35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .pr-photo, .pr-link, .pr-compare__text { transition: none; }
@@ -156,26 +157,26 @@ export default function ProgramasPage() {
         <div className="soped-container">
           <div className="pr-clubes">
             <div>
-              <p className="pr-clubes__tag">Red Escolar SoPeD</p>
+              <p className="pr-clubes__tag">Red de clubes SoPeD</p>
               <h2 id="clubes-prog-title">Fundamos tu club de debate</h2>
               <p>
                 Acompañamos a colegios, institutos y universidades en la creación y
-                fortalecimiento de clubes de debate y Modelos de Naciones Unidas.
+                fortalecimiento de clubes de debate, oratoria y Modelos de Naciones Unidas.
               </p>
             </div>
             <div className="pr-clubes__side">
               <div className="pr-clubes__facts">
                 <div className="pr-clubes__fact">
-                  <strong>36</strong>
-                  <span>sesiones referenciales</span>
+                  <strong>Gratuita</strong>
+                  <span>incorporación a la red</span>
                 </div>
                 <div className="pr-clubes__fact">
-                  <strong>6</strong>
-                  <span>etapas formativas</span>
+                  <strong>Inicial</strong>
+                  <span>acompañamiento académico</span>
                 </div>
               </div>
-              <Link href="/clubes/" className="soped-btn pr-clubes__btn">
-                Conocer el programa
+              <Link href="/funda-tu-club" className="soped-btn pr-clubes__btn">
+                Funda o fortalece tu club
               </Link>
             </div>
           </div>

@@ -32,7 +32,7 @@ export default function HomePage() {
   if (!ready) {
     return (
       <>
-        <div id="intro-gate" style={{ position: 'fixed', inset: 0, background: '#1C0408', zIndex: 99999 }} />
+        <div id="intro-gate" style={{ position: 'fixed', inset: 0, background: '#a01028', zIndex: 99999 }} />
         <noscript><style>{'#intro-gate{display:none}'}</style></noscript>
       </>
     )

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import AlliancesRibbon from '@/components/institucional/AlliancesRibbon'
+import ClubsSupport from '@/components/home/ClubsSupport'
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
@@ -274,6 +275,7 @@ export default function HomeContent() {
     <>
       <Hero />
       <IntroSection />
+      <ClubsSupport />
       <ProgramsSection />
       <FeatureSection />
       <WhySection />

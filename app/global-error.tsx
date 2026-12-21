@@ -16,8 +16,8 @@ export default function GlobalError({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#040202',
-          color: 'white',
+          background: '#faf8f4',
+          color: '#27211d',
           fontFamily: 'Arial, sans-serif',
         }}
       >
@@ -32,7 +32,7 @@ export default function GlobalError({
             style={{
               marginTop: '16px',
               padding: '10px 16px',
-              background: '#C80030',
+              background: '#a01028',
               border: 'none',
               borderRadius: '8px',
               color: 'white',

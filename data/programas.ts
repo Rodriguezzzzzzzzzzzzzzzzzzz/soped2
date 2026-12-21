@@ -6,7 +6,7 @@
  *
  * Los campos comerciales (`pendientes`) son null hasta que la institución
  * confirme modalidad, duración, fechas, sede y precio: la interfaz los
- * muestra como "por confirmar" y ofrece consulta por correo.
+ * muestra como "por confirmar" y ofrece consulta por WhatsApp.
  */
 
 export interface ModuloContenido {
@@ -282,7 +282,7 @@ export const programas: Programa[] = [
 export const WHATSAPP_NUMERO = '51926553131'
 
 export function whatsappConsulta(programa: Programa): string {
-  const texto = `Hola, me interesa ${programa.nombre} de SoPeD. ¿Podrían indicarme la próxima fecha, los horarios, la modalidad y la inversión?`
+  const texto = `Hola, me interesa el programa ${programa.nombre} de SoPeD. ¿Podrían indicarme la próxima fecha, los horarios, la modalidad y la inversión? Gracias.`
   return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`
 }
 

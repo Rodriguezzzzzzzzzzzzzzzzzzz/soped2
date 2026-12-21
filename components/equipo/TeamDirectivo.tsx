@@ -44,6 +44,13 @@ const directoryMembers: Member[] = [
     phrase: 'Ordena lo que pasa para que nada se pierda.',
   },
   {
+    name: 'Alonzo Ruben Arredondo Velasco',
+    role: 'Tesorería',
+    initials: 'AA',
+    image: '/img/team/alonzo.webp',
+    phrase: 'Cuida los números para que las ideas no se detengan.',
+  },
+  {
     name: 'Zait Contreras Cereceda',
     role: 'Dirección de Operaciones y Estrategia',
     initials: 'ZC',
@@ -59,17 +66,10 @@ const directoryMembers: Member[] = [
     phrase: 'Piensa el evento completo antes de que empiece.',
   },
   {
-    name: 'Alonzo Ruben Arredondo Velasco',
-    role: 'Tesorería',
-    initials: 'AA',
-    image: '/img/team/alonzo.webp',
-    phrase: 'Cuida los números para que las ideas no se detengan.',
-  },
-  {
-    // Retrato pendiente: se muestran las iniciales hasta subir la foto.
     name: 'Rafaela Cuza Escobar',
     role: 'Departamento de Comunicaciones',
     initials: 'RC',
+    image: '/img/team/rafaela.webp',
     email: 'rafaela@soped.pe',
     phrase: 'Traduce lo que hacemos a palabras que se entienden.',
   },
@@ -169,7 +169,7 @@ const teamStyles = `
     position: absolute; inset: 0;
     display: flex; flex-direction: column; justify-content: flex-end; gap: 0.4rem;
     padding: 1rem 1.05rem 1.05rem;
-    background: linear-gradient(180deg, rgba(18, 2, 6, 0) 32%, rgba(18, 2, 6, 0.58) 70%, rgba(18, 2, 6, 0.88) 100%);
+    background: linear-gradient(180deg, rgba(160, 16, 40, 0) 32%, rgba(160, 16, 40, 0.72) 70%, rgba(126, 12, 32, 0.94) 100%);
     opacity: 0; transition: opacity 0.32s ease;
     color: #f7f1e6; text-align: left;
   }
@@ -266,8 +266,8 @@ export default function TeamDirectivo() {
           </div>
           <h2 className="soped-section__h2">Las personas detrás</h2>
           <p className="td-intro">
-            Presidencia, secretaría, direcciones de área y equipos que
-            conducen la Sociedad Peruana de Debate.
+            Presidencia, secretaría, tesorería, direcciones de área y equipos
+            que conducen la Sociedad Peruana de Debate.
           </p>
         </div>
         <Link href="/inscripcion" className="soped-btn soped-btn--ghost">
